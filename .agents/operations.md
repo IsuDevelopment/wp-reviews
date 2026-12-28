@@ -16,6 +16,20 @@
 - Node 22 (`.nvmrc`): `export PATH="$(ls -d ~/.nvm/versions/node/v22* | tail -1)/bin:$PATH"`.
 - After changing PHP: `composer check`. After changing `src/`: `npm run build` (the Local site uses `build/`).
 
+## Translations
+
+After adding or changing a string (WP-CLI with the i18n command, from the plugin root):
+
+```bash
+wp i18n make-pot . languages/isudev-reviews.pot --exclude=build,vendor-prefixed
+wp i18n update-po languages/isudev-reviews.pot languages/isudev-reviews-pl_PL.po
+# translate the new entries in the .po (three plural forms), then:
+wp i18n make-mo languages
+wp i18n make-json languages --no-purge --use-map=bin/i18n-map.json   # WP-CLI 3: drop --no-purge, it is the default
+```
+
+`bin/i18n-map.json` maps `src/blocks/reviews/edit.js` to the built `index.js`: WordPress finds the JSON by the hash of the built file's path. Add a line for every new script with strings. New bundled template: also add its title and description to `Templates::bundled_labels()`.
+
 ## Demo data (no API)
 
 Local sites cannot register with the cloud API, so use the demo source: admin → Reviews → Sources → **Import demo reviews**, or `wp isurev demo`. It imports 30 fictional reviews (`assets/demo/reviews.json`: ratings 2–5, Polish/English/Norwegian, some without text, some with owner replies, dates spread over the last 8 months). As a Facebook source (`wp isurev source-add facebook isurev-demo --provider=demo`) the stars become recommendations. Edit the JSON to test edge cases; delete the demo source when done.

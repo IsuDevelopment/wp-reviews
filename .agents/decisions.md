@@ -4,6 +4,13 @@ Newest first, append-only: a changed decision gets a new entry that says what it
 
 Format: `## YYYY-MM-DD: title`, then **Decision**, **Why**, **Decided by**, **Affects**.
 
+## 2026-12-28: Polish translation ships with the plugin
+
+- **Decision:** source strings stay English; `languages/` holds `pl_PL` as `.po`, `.mo` and script JSON. WordPress loads them from the `Domain Path` header, so there is no `load_plugin_textdomain()` call. `Templates::bundled_labels()` repeats the title and description of the plugin's own templates as translatable strings; templates from other folders still use their `template.json`.
+- **Why:** the plugin is not on WordPress.org, so no language packs arrive from there. String extraction does not read `template.json`, so the template names stayed English.
+- **Decided by:** user (translation), agent (template labels).
+- **Affects:** `languages/*`, `bin/i18n-map.json`, `class-templates.php`.
+
 ## 2026-10-22: Purchase links come from the platform (0.4.0)
 
 - **Decision:** "Get Pro" and "Manage" links use `Plugin::link()` (SDK `Links`, v0.2.0), read from the platform's catalog and license check, with a fallback to `accounts.isudev.com/buy/reviews`. Buying happens on the platform's buy page (guest Paddle checkout, key by mail) until isudev.com has plugin pages.

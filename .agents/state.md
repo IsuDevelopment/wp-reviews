@@ -6,11 +6,11 @@ _Last updated: 2026-12-28_
 
 ## Where we are
 
-- Version `0.4.0`, repo `IsuDevelopment/wp-reviews` (public), releases with self-update: **verified 0.3.1 → 0.4.0 on test.isuke.pl** (2026-10-22). 0.2.0 and 0.3.0 cannot update themselves (Parsedown missing); install 0.3.1+ by hand there. Works end to end against **live** `papi.isudev.com` with real Google reviews (SerpApi): tested 2026-10-22 on `https://test.isuke.pl` (registered, IsuDev place synced: 4 reviews, 5.0) and once from `isudev-library.local` through a tunnel.
+- Version `0.5.0` (Polish translation, card overflow fix), repo `IsuDevelopment/wp-reviews` (public), releases with self-update: **verified 0.3.1 → 0.4.0 on test.isuke.pl** (2026-10-22). 0.2.0 and 0.3.0 cannot update themselves (Parsedown missing); install 0.3.1+ by hand there. Works end to end against **live** `papi.isudev.com` with real Google reviews (SerpApi): tested 2026-10-22 on `https://test.isuke.pl` (registered, IsuDev place synced: 4 reviews, 5.0) and once from `isudev-library.local` through a tunnel.
 - Verified earlier in WP 7.1 Playground (`.agents/plan.md` §6): free import, dedupe, free → Pro backfill then incremental, list with hide/show, template gallery, block in the iframed editor, grid and carousel, mobile.
 - Free = 8 newest Google reviews per manual import (one SerpApi search), 4 fresh imports per 30 days per site (repeats within 7 days come from the API cache and are free), one source, free templates. Demo data (30 sample reviews, `wp isurev demo` or the Sources page button) works without the API, also on `.local`. Pro = full history, auto-sync, Facebook (needs the platform's Graph token, step 7 on the platform), Pro templates, several sources.
 - Lint: phpcs (WPCS), ESLint, Stylelint clean; CI runs them, the code-map check, the `vendor-prefixed` check and the build on every push (SDK from `IsuDevelopment/isudev-plugin-sdk` v0.1.1, public, 2026-10-22).
-- Polish translation (`languages/isudev-reviews-pl_PL.*`: `.po`, `.mo`, JSON for the block editor), not released yet. Checked 2026-12-28 in WP 7.2 with demo data: block (grid, carousel, summary), editor sidebar and all four Reviews screens. After changing a string, follow operations.md → Translations.
+- Polish translation (`languages/isudev-reviews-pl_PL.*`: `.po`, `.mo`, JSON for the block editor), shipped in 0.5.0. Checked 2026-12-28 in WP 7.2 with demo data: with the core Polish language pack: block (grid, carousel, summary), editor sidebar and all four Reviews screens. After changing a string, follow operations.md → Translations.
 
 ## Open items
 

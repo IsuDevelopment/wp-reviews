@@ -43,8 +43,10 @@ final class Templates {
 		 */
 		$dirs = (array) \apply_filters( 'isurev_template_dirs', array( DIR . '/templates' => \plugins_url( 'templates', FILE ) ) );
 
+		$labels          = self::bundled_labels();
 		self::$templates = array();
 		foreach ( $dirs as $dir => $url ) {
+			$is_bundled = DIR . '/templates' === \untrailingslashit( (string) $dir );
 			foreach ( (array) \glob( \trailingslashit( (string) $dir ) . '*/template.json' ) as $json_file ) {
 				$meta = \json_decode( (string) \file_get_contents( (string) $json_file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
 				if ( ! \is_array( $meta ) ) {
@@ -52,10 +54,11 @@ final class Templates {
 				}
 
 				$slug                     = \sanitize_key( \basename( \dirname( (string) $json_file ) ) );
+				$label                    = $is_bundled ? ( $labels[ $slug ] ?? array() ) : array();
 				self::$templates[ $slug ] = array(
 					'slug'        => $slug,
-					'title'       => (string) ( $meta['title'] ?? $slug ),
-					'description' => (string) ( $meta['description'] ?? '' ),
+					'title'       => (string) ( $label['title'] ?? $meta['title'] ?? $slug ),
+					'description' => (string) ( $label['description'] ?? $meta['description'] ?? '' ),
 					'tier'        => 'pro' === ( $meta['tier'] ?? '' ) ? 'pro' : 'free',
 					'layouts'     => (array) ( $meta['layouts'] ?? array( 'grid', 'slider' ) ),
 					'dir'         => \dirname( (string) $json_file ),
@@ -66,6 +69,25 @@ final class Templates {
 		}
 
 		return self::$templates;
+	}
+
+	/**
+	 * Translatable labels of the plugin's own templates. String extraction does not read template.json,
+	 * so keep these in line with its title and description. Templates from other folders use their JSON.
+	 *
+	 * @return array<string, array{title: string, description: string}>
+	 */
+	private static function bundled_labels(): array {
+		return array(
+			'default'   => array(
+				'title'       => \__( 'Classic card', 'isudev-reviews' ),
+				'description' => \__( 'Clean white card with avatar, stars and the platform logo.', 'isudev-reviews' ),
+			),
+			'spotlight' => array(
+				'title'       => \__( 'Spotlight', 'isudev-reviews' ),
+				'description' => \__( 'Large quote on a soft tinted panel with the author at the bottom. Made for hero sections.', 'isudev-reviews' ),
+			),
+		);
 	}
 
 	/**

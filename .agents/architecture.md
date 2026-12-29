@@ -66,7 +66,7 @@ So the site must be **reachable from the internet** (no `.local`, no basic auth 
 | Change | Where |
 | --- | --- |
 | New review source (Trustpilot…) | New `Provider` class + `isurev_providers` filter; server-side route on the platform if it needs a paid API |
-| New template | `templates/<slug>/` (or a theme folder via `isurev_template_dirs`) |
+| New template | `templates/<slug>/` (or a theme folder via `isurev_template_dirs`); bundled ones also in `Templates::bundled_labels()` |
 | New setting | `Settings::defaults()`, `includes/admin/views/settings.php`, `Cli::set` docs |
 | Table change | `Schema::install()` + bump `DB_VERSION` |
 | Free/Pro limits | **Platform** (`ReviewsProduct`, plan versions), then mirror the UI constant (`Cloud_Provider::FREE_LIMIT`) |

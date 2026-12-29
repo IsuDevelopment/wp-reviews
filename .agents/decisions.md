@@ -4,6 +4,13 @@ Newest first, append-only: a changed decision gets a new entry that says what it
 
 Format: `## YYYY-MM-DD: title`, then **Decision**, **Why**, **Decided by**, **Affects**.
 
+## 2026-12-29: Cards set their own box-sizing (0.5.0)
+
+- **Decision:** `.isurev-card` and `.isurev-spot` use `box-sizing: border-box`. New templates with `height: 100%` and padding must do the same.
+- **Why:** without a global rule in the theme (and in wp-admin) the padding made cards taller than their grid row, so they touched the next one.
+- **Decided by:** user (fix and release).
+- **Affects:** `templates/*/style.css`.
+
 ## 2026-12-28: Polish translation ships with the plugin
 
 - **Decision:** source strings stay English; `languages/` holds `pl_PL` as `.po`, `.mo` and script JSON. WordPress loads them from the `Domain Path` header, so there is no `load_plugin_textdomain()` call. `Templates::bundled_labels()` repeats the title and description of the plugin's own templates as translatable strings; templates from other folders still use their `template.json`.

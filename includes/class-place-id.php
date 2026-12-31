@@ -134,7 +134,7 @@ final class Place_Id {
 			return self::result( 'facebook', $match[1] );
 		}
 
-		return new \WP_Error( 'isurev_no_page_id', \__( 'This Facebook link has no page number. On the page open About, then Page transparency, and paste the Page ID from there.', 'isudev-reviews' ) );
+		return new \WP_Error( 'isurev_no_page_id', \__( 'Facebook reviews are not available yet. Paste a Google Maps link to your business.', 'isudev-reviews' ) );
 	}
 
 	/**

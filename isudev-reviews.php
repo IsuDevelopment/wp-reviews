@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       IsuDev Reviews
  * Plugin URI:        https://isudev.com/plugins/reviews/
- * Description:       Google and Facebook reviews stored locally and shown with Gutenberg blocks. Free quick import, Pro auto-sync and templates.
+ * Description:       Google reviews stored locally and shown with Gutenberg blocks. Free quick import, Pro auto-sync and templates.
  * Version:           0.6.0
  * Requires at least: 6.9
  * Requires PHP:      8.2

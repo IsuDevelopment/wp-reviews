@@ -231,7 +231,7 @@ final class Admin {
 
 		$provider = ( new Provider_Registry() )->get( $provider_id );
 		if ( ! $provider || ! \in_array( $parsed['platform'], $provider->platforms(), true ) ) {
-			$this->redirect( 'sources', 'error', \__( 'This way of fetching does not support Facebook. Choose isuDev Cloud.', 'isudev-reviews' ) );
+			$this->redirect( 'sources', 'error', \__( 'Facebook reviews are not available yet. Paste a Google Maps link to your business.', 'isudev-reviews' ) );
 		}
 
 		$available = $provider->is_available( $parsed['platform'] );

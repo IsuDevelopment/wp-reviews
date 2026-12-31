@@ -6,8 +6,8 @@
 	"title": "Reviews",
 	"category": "widgets",
 	"icon": "star-filled",
-	"description": "Google and Facebook reviews stored on this site, as a grid, a carousel or just the rating.",
-	"keywords": [ "reviews", "google", "facebook", "testimonials", "opinie" ],
+	"description": "Google reviews stored on this site, as a grid, a carousel or just the rating.",
+	"keywords": [ "reviews", "google", "testimonials", "opinie" ],
 	"textdomain": "isudev-reviews",
 	"supports": {
 		"html": false,

@@ -1,6 +1,6 @@
 === IsuDev Reviews ===
 Contributors: isudev
-Tags: reviews, google reviews, facebook reviews, testimonials, block
+Tags: reviews, google reviews, testimonials, block
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.2
@@ -8,14 +8,14 @@ Stable tag: 0.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Google and Facebook reviews stored in your own database and shown with a fast, server-rendered block.
+Google reviews stored in your own database and shown with a fast, server-rendered block.
 
 == Description ==
 
 IsuDev Reviews imports reviews of your business into custom tables on your site and shows them with the **Reviews** block (grid or carousel, several templates, rating summary). Pages render from your database only, so they stay fast and work with full-page caching.
 
 * **Free:** manual import of the 8 newest Google reviews through the isuDev cloud API (4 imports per 30 days; the real Google rating and review count are always shown), one source, free templates.
-* **Pro:** full review history, automatic sync, Facebook reviews, Pro templates and several sources.
+* **Pro:** full review history, automatic sync, Pro templates and several sources.
 * **Demo data:** 30 sample reviews you can import without any API, also on local development sites (Reviews → Sources → Try it with 30 sample reviews, or `wp isurev demo`).
 * Your own Google Places API key works as an alternative source (Google returns at most 5 reviews).
 * **Easy to connect:** paste the Google Maps link to your business; no Place ID to look up.
@@ -42,6 +42,7 @@ Updates arrive from GitHub releases through the built-in updater. Define `ISUREV
 * New: change the name and automatic updates of a source without deleting it. Activating Pro turns automatic updates on.
 * New: the license panel says what is wrong and has "Check again".
 * Sample reviews disappear from the site once your own business is connected.
+* Facebook is no longer offered: the cloud service cannot connect Facebook pages yet. Existing Facebook sources and their reviews stay.
 * Simpler Sources and Settings screens; error messages are translated.
 
 = 0.5.0 =

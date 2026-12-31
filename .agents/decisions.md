@@ -12,6 +12,7 @@ Format: `## YYYY-MM-DD: title`, then **Decision**, **Why**, **Decided by**, **Af
 - **Decision:** `Api_Errors` maps API codes to translated texts; the platform's English message is shown only for unknown codes.
 - **Decision:** `.isurev-stars` has `width: max-content`. Stretched in a flex column, its gradient spanned the card and 3 stars looked like 5.
 - **Decision:** the updater requires the built ZIP and uses only the latest-release strategy.
+- **Decision:** Facebook is not offered in the plugin until the platform can connect a customer's page. Existing Facebook sources keep working; the `facebook` license feature stays in the contract.
 - **Left out on purpose:** review schema markup (Google does not show stars for reviews a business publishes about itself), shortcode, more templates.
 - **Why:** site owners do not know what a Place ID is, a wrong one blocked the only free source, and Pro did nothing until each source was deleted and added again.
 - **Decided by:** agent, on the user's request to test, fix and simplify the plugin.

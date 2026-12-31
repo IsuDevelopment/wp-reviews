@@ -63,7 +63,7 @@ $isurev_problem = Admin::license_problem( $license );
 				</p>
 			<?php else : ?>
 				<p>
-					<?php esc_html_e( 'Pro updates reviews by itself every day and adds the full history, Facebook, more businesses and the Pro template.', 'isudev-reviews' ); ?>
+					<?php esc_html_e( 'Pro updates reviews by itself every day and adds the full history, more businesses and the Pro template.', 'isudev-reviews' ); ?>
 					<?php if ( Plugin::link( 'pricing' ) ) : ?>
 						<a href="<?php echo esc_url( Plugin::link( 'pricing' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Get Pro', 'isudev-reviews' ); ?></a>
 					<?php endif; ?>

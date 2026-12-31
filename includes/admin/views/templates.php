@@ -29,11 +29,11 @@ $isurev_sample  = array(
 	),
 	array(
 		'id'             => 9002,
-		'platform'       => 'facebook',
+		'platform'       => 'google',
 		'author_name'    => 'Marek Nowak',
 		'author_avatar'  => '',
-		'rating'         => null,
-		'recommendation' => 'positive',
+		'rating'         => 5,
+		'recommendation' => '',
 		'content'        => __( 'Great service and good prices. My PC runs like new after the upgrade.', 'isudev-reviews' ),
 		'reply_content'  => __( 'Thank you, Marek!', 'isudev-reviews' ),
 		'published_at'   => gmdate( 'Y-m-d H:i:s', $isurev_now - 40 * DAY_IN_SECONDS ),
@@ -53,7 +53,7 @@ $isurev_sample  = array(
 $isurev_summary = array(
 	'rating'    => 4.8,
 	'count'     => 132,
-	'platforms' => array( 'google', 'facebook' ),
+	'platforms' => array( 'google' ),
 );
 ?>
 <div class="wrap isurev-admin">

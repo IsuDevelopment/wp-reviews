@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-31T12:48:20+00:00\n"
+"POT-Creation-Date: 2026-12-31T12:52:21+00:00\n"
 "Project-Id-Version: IsuDev Reviews 0.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-reviews\n"
 "X-Domain: isudev-reviews\n"
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the plugin
 #: isudev-reviews.php:5
-msgid "Google and Facebook reviews stored locally and shown with Gutenberg blocks. Free quick import, Pro auto-sync and templates."
+msgid "Google reviews stored locally and shown with Gutenberg blocks. Free quick import, Pro auto-sync and templates."
 msgstr ""
 
 #. Author of the plugin
@@ -67,12 +67,13 @@ msgstr ""
 
 #: includes/admin/class-admin.php:194
 #: includes/admin/views/settings.php:68
-#: includes/admin/views/sources.php:173
+#: includes/admin/views/sources.php:169
 msgid "Get Pro"
 msgstr ""
 
 #: includes/admin/class-admin.php:234
-msgid "This way of fetching does not support Facebook. Choose isuDev Cloud."
+#: includes/class-place-id.php:137
+msgid "Facebook reviews are not available yet. Paste a Google Maps link to your business."
 msgstr ""
 
 #: includes/admin/class-admin.php:243
@@ -324,7 +325,7 @@ msgid "Open your isuDev account"
 msgstr ""
 
 #: includes/admin/views/settings.php:66
-msgid "Pro updates reviews by itself every day and adds the full history, Facebook, more businesses and the Pro template."
+msgid "Pro updates reviews by itself every day and adds the full history, more businesses and the Pro template."
 msgstr ""
 
 #: includes/admin/views/settings.php:74
@@ -373,24 +374,24 @@ msgstr ""
 msgid "Change only for development."
 msgstr ""
 
-#: includes/admin/views/sources.php:24
+#: includes/admin/views/sources.php:23
 msgid "Once a day"
 msgstr ""
 
-#: includes/admin/views/sources.php:25
+#: includes/admin/views/sources.php:24
 msgid "Once a week"
 msgstr ""
 
-#: includes/admin/views/sources.php:26
+#: includes/admin/views/sources.php:25
 msgid "Only when I click “Update now”"
 msgstr ""
 
-#: includes/admin/views/sources.php:30
+#: includes/admin/views/sources.php:29
 msgid "Review sources"
 msgstr ""
 
 #. translators: %s: number of reviews.
-#: includes/admin/views/sources.php:55
+#: includes/admin/views/sources.php:54
 #: includes/class-renderer.php:187
 #, php-format
 msgid "Based on %s review"
@@ -399,113 +400,109 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of reviews.
-#: includes/admin/views/sources.php:61
+#: includes/admin/views/sources.php:60
 #, php-format
 msgid "Reviews on this site: %s"
 msgstr ""
 
 #. translators: %s: human time difference.
-#: includes/admin/views/sources.php:66
+#: includes/admin/views/sources.php:65
 #, php-format
 msgid "Updated %s ago"
 msgstr ""
 
-#: includes/admin/views/sources.php:74
+#: includes/admin/views/sources.php:73
 msgid "Automatic updates: off"
 msgstr ""
 
 #. translators: %s: how often, e.g. "once a day".
-#: includes/admin/views/sources.php:77
+#: includes/admin/views/sources.php:76
 #, php-format
 msgid "Automatic updates: %s"
 msgstr ""
 
-#: includes/admin/views/sources.php:84
+#: includes/admin/views/sources.php:83
 msgid "The last update failed."
 msgstr ""
 
-#: includes/admin/views/sources.php:87
+#: includes/admin/views/sources.php:86
 msgid "Sample reviews. Visitors stop seeing them as soon as you connect your own business, unless a block has them chosen."
 msgstr ""
 
-#: includes/admin/views/sources.php:97
-#: includes/admin/views/sources.php:165
+#: includes/admin/views/sources.php:96
+#: includes/admin/views/sources.php:161
 msgid "Fetching reviews…"
 msgstr ""
 
-#: includes/admin/views/sources.php:97
+#: includes/admin/views/sources.php:96
 msgid "Update now"
 msgstr ""
 
-#: includes/admin/views/sources.php:100
+#: includes/admin/views/sources.php:99
 msgid "Delete this source and all its reviews?"
 msgstr ""
 
-#: includes/admin/views/sources.php:104
+#: includes/admin/views/sources.php:103
 msgid "Delete"
 msgstr ""
 
-#: includes/admin/views/sources.php:110
+#: includes/admin/views/sources.php:109
 msgid "Options"
 msgstr ""
 
-#: includes/admin/views/sources.php:116
+#: includes/admin/views/sources.php:115
 msgid "Name"
 msgstr ""
 
-#: includes/admin/views/sources.php:121
+#: includes/admin/views/sources.php:120
 msgid "Automatic updates"
 msgstr ""
 
-#: includes/admin/views/sources.php:129
+#: includes/admin/views/sources.php:128
 msgid "Save"
 msgstr ""
 
-#: includes/admin/views/sources.php:138
+#: includes/admin/views/sources.php:137
 msgid "Connect another business"
 msgstr ""
 
-#: includes/admin/views/sources.php:138
+#: includes/admin/views/sources.php:137
 msgid "Connect your business"
 msgstr ""
 
-#: includes/admin/views/sources.php:143
+#: includes/admin/views/sources.php:142
 msgid "Google Maps link to your business"
 msgstr ""
 
-#: includes/admin/views/sources.php:147
+#: includes/admin/views/sources.php:146
 msgid "Find your business in Google Maps, click Share, then Copy link, and paste it here."
 msgstr ""
 
-#: includes/admin/views/sources.php:148
+#: includes/admin/views/sources.php:147
 msgid "Open Google Maps"
 msgstr ""
 
 #: includes/admin/views/sources.php:150
-msgid "For Facebook reviews paste the numeric ID of your page instead."
-msgstr ""
-
-#: includes/admin/views/sources.php:154
 msgid "More options"
 msgstr ""
 
-#: includes/admin/views/sources.php:156
+#: includes/admin/views/sources.php:152
 msgid "How to fetch"
 msgstr ""
 
-#: includes/admin/views/sources.php:165
+#: includes/admin/views/sources.php:161
 msgid "Fetch reviews"
 msgstr ""
 
-#: includes/admin/views/sources.php:172
-msgid "The free version fetches the 8 newest reviews when you click. Pro updates them every day by itself, with the full history, Facebook and more businesses."
+#: includes/admin/views/sources.php:168
+msgid "The free version fetches the 8 newest reviews when you click. Pro updates them every day by itself, with the full history and more businesses."
 msgstr ""
 
-#: includes/admin/views/sources.php:182
+#: includes/admin/views/sources.php:178
 msgid "Just looking, or working on a local site?"
 msgstr ""
 
-#: includes/admin/views/sources.php:183
+#: includes/admin/views/sources.php:179
 msgid "Try it with 30 sample reviews"
 msgstr ""
 
@@ -587,10 +584,6 @@ msgstr ""
 
 #: includes/class-place-id.php:86
 msgid "This link does not point to one business. In Google Maps click your business, so its panel with reviews opens, then choose Share and copy the link."
-msgstr ""
-
-#: includes/class-place-id.php:137
-msgid "This Facebook link has no page number. On the page open About, then Page transparency, and paste the Page ID from there."
 msgstr ""
 
 #: includes/class-renderer.php:112
@@ -686,7 +679,7 @@ msgstr ""
 msgid "isuDev Cloud: quick import, up to %d reviews"
 msgstr ""
 
-#: includes/providers/class-cloud-provider.php:54
+#: includes/providers/class-cloud-provider.php:55
 msgid "Facebook reviews need a Pro license."
 msgstr ""
 
@@ -816,7 +809,7 @@ msgstr ""
 
 #: src/blocks/reviews/block.json
 msgctxt "block description"
-msgid "Google and Facebook reviews stored on this site, as a grid, a carousel or just the rating."
+msgid "Google reviews stored on this site, as a grid, a carousel or just the rating."
 msgstr ""
 
 #: src/blocks/reviews/block.json
@@ -827,11 +820,6 @@ msgstr ""
 #: src/blocks/reviews/block.json
 msgctxt "block keyword"
 msgid "google"
-msgstr ""
-
-#: src/blocks/reviews/block.json
-msgctxt "block keyword"
-msgid "facebook"
 msgstr ""
 
 #: src/blocks/reviews/block.json

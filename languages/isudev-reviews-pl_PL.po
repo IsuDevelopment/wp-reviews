@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Polish\n"
 "Last-Translator: IsuDev\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-31T12:48:21+00:00\n"
+"PO-Revision-Date: 2026-12-31T12:52:21+00:00\n"
 "POT-Creation-Date: 2026-12-28T20:53:23+00:00\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 "Project-Id-Version: IsuDev Reviews 0.5.0\n"
@@ -26,8 +26,8 @@ msgstr "https://isudev.com/plugins/reviews/"
 
 #. Description of the plugin
 #: isudev-reviews.php:5
-msgid "Google and Facebook reviews stored locally and shown with Gutenberg blocks. Free quick import, Pro auto-sync and templates."
-msgstr "Opinie z Google i Facebooka zapisane na Twojej stronie i wyświetlane blokiem Gutenberga. Za darmo szybki import, w Pro automatyczna synchronizacja i dodatkowe szablony."
+msgid "Google reviews stored locally and shown with Gutenberg blocks. Free quick import, Pro auto-sync and templates."
+msgstr "Opinie z Google zapisane na Twojej stronie i pokazywane blokiem. Darmowy szybki import, w Pro automatyczna aktualizacja i szablony."
 
 #. Author of the plugin
 #: isudev-reviews.php:9
@@ -61,13 +61,13 @@ msgid "Settings"
 msgstr "Ustawienia"
 
 #: includes/admin/class-admin.php:194 includes/admin/views/settings.php:68
-#: includes/admin/views/sources.php:173
+#: includes/admin/views/sources.php:169
 msgid "Get Pro"
 msgstr "Kup Pro"
 
-#: includes/admin/class-admin.php:234
-msgid "This way of fetching does not support Facebook. Choose isuDev Cloud."
-msgstr "Ten sposób pobierania nie obsługuje Facebooka. Wybierz isuDev Cloud."
+#: includes/admin/class-admin.php:234 includes/class-place-id.php:137
+msgid "Facebook reviews are not available yet. Paste a Google Maps link to your business."
+msgstr "Opinie z Facebooka nie są jeszcze dostępne. Wklej link do swojej firmy w Mapach Google."
 
 #: includes/admin/class-admin.php:243
 msgid "The free version supports one source. Upgrade to Pro for more."
@@ -318,8 +318,8 @@ msgid "Open your isuDev account"
 msgstr "Otwórz konto isuDev"
 
 #: includes/admin/views/settings.php:66
-msgid "Pro updates reviews by itself every day and adds the full history, Facebook, more businesses and the Pro template."
-msgstr "Pro sam aktualizuje opinie co dzień i dodaje pełną historię, Facebooka, więcej firm oraz szablon Pro."
+msgid "Pro updates reviews by itself every day and adds the full history, more businesses and the Pro template."
+msgstr "Pro sam aktualizuje opinie co dzień i dodaje pełną historię, więcej firm oraz szablon Pro."
 
 #: includes/admin/views/settings.php:74
 msgid "License key"
@@ -365,24 +365,24 @@ msgstr "Adres API isuDev Cloud"
 msgid "Change only for development."
 msgstr "Zmieniaj tylko podczas prac programistycznych."
 
-#: includes/admin/views/sources.php:24
+#: includes/admin/views/sources.php:23
 msgid "Once a day"
 msgstr "Raz dziennie"
 
-#: includes/admin/views/sources.php:25
+#: includes/admin/views/sources.php:24
 msgid "Once a week"
 msgstr "Raz w tygodniu"
 
-#: includes/admin/views/sources.php:26
+#: includes/admin/views/sources.php:25
 msgid "Only when I click “Update now”"
 msgstr "Tylko gdy kliknę „Aktualizuj teraz”"
 
-#: includes/admin/views/sources.php:30
+#: includes/admin/views/sources.php:29
 msgid "Review sources"
 msgstr "Źródła opinii"
 
 #. translators: %s: number of reviews.
-#: includes/admin/views/sources.php:55 includes/class-renderer.php:187
+#: includes/admin/views/sources.php:54 includes/class-renderer.php:187
 #, php-format
 msgid "Based on %s review"
 msgid_plural "Based on %s reviews"
@@ -391,112 +391,108 @@ msgstr[1] "Na podstawie %s opinii"
 msgstr[2] "Na podstawie %s opinii"
 
 #. translators: %s: number of reviews.
-#: includes/admin/views/sources.php:61
+#: includes/admin/views/sources.php:60
 #, php-format
 msgid "Reviews on this site: %s"
 msgstr "Opinie na tej stronie: %s"
 
 #. translators: %s: human time difference.
-#: includes/admin/views/sources.php:66
+#: includes/admin/views/sources.php:65
 #, php-format
 msgid "Updated %s ago"
 msgstr "Zaktualizowano %s temu"
 
-#: includes/admin/views/sources.php:74
+#: includes/admin/views/sources.php:73
 msgid "Automatic updates: off"
 msgstr "Automatyczna aktualizacja: wyłączona"
 
 #. translators: %s: how often, e.g. "once a day".
-#: includes/admin/views/sources.php:77
+#: includes/admin/views/sources.php:76
 #, php-format
 msgid "Automatic updates: %s"
 msgstr "Automatyczna aktualizacja: %s"
 
-#: includes/admin/views/sources.php:84
+#: includes/admin/views/sources.php:83
 msgid "The last update failed."
 msgstr "Ostatnia aktualizacja się nie udała."
 
-#: includes/admin/views/sources.php:87
+#: includes/admin/views/sources.php:86
 msgid "Sample reviews. Visitors stop seeing them as soon as you connect your own business, unless a block has them chosen."
 msgstr "Przykładowe opinie. Znikną ze strony, gdy połączysz własną firmę, chyba że wybrano je w ustawieniach bloku."
 
-#: includes/admin/views/sources.php:97 includes/admin/views/sources.php:165
+#: includes/admin/views/sources.php:96 includes/admin/views/sources.php:161
 msgid "Fetching reviews…"
 msgstr "Pobieram opinie…"
 
-#: includes/admin/views/sources.php:97
+#: includes/admin/views/sources.php:96
 msgid "Update now"
 msgstr "Aktualizuj teraz"
 
-#: includes/admin/views/sources.php:100
+#: includes/admin/views/sources.php:99
 msgid "Delete this source and all its reviews?"
 msgstr "Usunąć to źródło i wszystkie jego opinie?"
 
-#: includes/admin/views/sources.php:104
+#: includes/admin/views/sources.php:103
 msgid "Delete"
 msgstr "Usuń"
 
-#: includes/admin/views/sources.php:110
+#: includes/admin/views/sources.php:109
 msgid "Options"
 msgstr "Opcje"
 
-#: includes/admin/views/sources.php:116
+#: includes/admin/views/sources.php:115
 msgid "Name"
 msgstr "Nazwa"
 
-#: includes/admin/views/sources.php:121
+#: includes/admin/views/sources.php:120
 msgid "Automatic updates"
 msgstr "Automatyczna aktualizacja"
 
-#: includes/admin/views/sources.php:129
+#: includes/admin/views/sources.php:128
 msgid "Save"
 msgstr "Zapisz"
 
-#: includes/admin/views/sources.php:138
+#: includes/admin/views/sources.php:137
 msgid "Connect another business"
 msgstr "Połącz kolejną firmę"
 
-#: includes/admin/views/sources.php:138
+#: includes/admin/views/sources.php:137
 msgid "Connect your business"
 msgstr "Połącz swoją firmę"
 
-#: includes/admin/views/sources.php:143
+#: includes/admin/views/sources.php:142
 msgid "Google Maps link to your business"
 msgstr "Link do Twojej firmy w Mapach Google"
 
-#: includes/admin/views/sources.php:147
+#: includes/admin/views/sources.php:146
 msgid "Find your business in Google Maps, click Share, then Copy link, and paste it here."
 msgstr "Znajdź swoją firmę w Mapach Google, kliknij „Udostępnij”, potem „Kopiuj link” i wklej go tutaj."
 
-#: includes/admin/views/sources.php:148
+#: includes/admin/views/sources.php:147
 msgid "Open Google Maps"
 msgstr "Otwórz Mapy Google"
 
 #: includes/admin/views/sources.php:150
-msgid "For Facebook reviews paste the numeric ID of your page instead."
-msgstr "Aby pobrać opinie z Facebooka, wklej numeryczne ID swojej strony."
-
-#: includes/admin/views/sources.php:154
 msgid "More options"
 msgstr "Więcej opcji"
 
-#: includes/admin/views/sources.php:156
+#: includes/admin/views/sources.php:152
 msgid "How to fetch"
 msgstr "Sposób pobierania"
 
-#: includes/admin/views/sources.php:165
+#: includes/admin/views/sources.php:161
 msgid "Fetch reviews"
 msgstr "Pobierz opinie"
 
-#: includes/admin/views/sources.php:172
-msgid "The free version fetches the 8 newest reviews when you click. Pro updates them every day by itself, with the full history, Facebook and more businesses."
-msgstr "Wersja darmowa pobiera 8 najnowszych opinii, gdy klikniesz. Pro aktualizuje je co dzień sam, z pełną historią, Facebookiem i większą liczbą firm."
+#: includes/admin/views/sources.php:168
+msgid "The free version fetches the 8 newest reviews when you click. Pro updates them every day by itself, with the full history and more businesses."
+msgstr "Wersja darmowa pobiera 8 najnowszych opinii, gdy klikniesz. Pro aktualizuje je co dzień sam, z pełną historią i większą liczbą firm."
 
-#: includes/admin/views/sources.php:182
+#: includes/admin/views/sources.php:178
 msgid "Just looking, or working on a local site?"
 msgstr "Chcesz tylko zobaczyć, jak to działa, albo pracujesz na stronie lokalnej?"
 
-#: includes/admin/views/sources.php:183
+#: includes/admin/views/sources.php:179
 msgid "Try it with 30 sample reviews"
 msgstr "Wypróbuj na 30 przykładowych opiniach"
 
@@ -579,10 +575,6 @@ msgstr "Nie udało się otworzyć krótkiego linku. Otwórz go w przeglądarce i
 #: includes/class-place-id.php:86
 msgid "This link does not point to one business. In Google Maps click your business, so its panel with reviews opens, then choose Share and copy the link."
 msgstr "Ten link nie prowadzi do jednej firmy. W Mapach Google kliknij swoją firmę, żeby otworzył się jej panel z opiniami, potem wybierz „Udostępnij” i skopiuj link."
-
-#: includes/class-place-id.php:137
-msgid "This Facebook link has no page number. On the page open About, then Page transparency, and paste the Page ID from there."
-msgstr "W tym linku do Facebooka nie ma numeru strony. Na stronie otwórz „Informacje”, potem „Przejrzystość strony” i wklej stamtąd identyfikator strony."
 
 #: includes/class-renderer.php:112
 msgid "carousel"
@@ -677,7 +669,7 @@ msgstr "isuDev Cloud (Pro)"
 msgid "isuDev Cloud: quick import, up to %d reviews"
 msgstr "isuDev Cloud: szybki import, do %d opinii"
 
-#: includes/providers/class-cloud-provider.php:54
+#: includes/providers/class-cloud-provider.php:55
 msgid "Facebook reviews need a Pro license."
 msgstr "Opinie z Facebooka wymagają licencji Pro."
 
@@ -805,8 +797,8 @@ msgstr "Opinie"
 
 #: src/blocks/reviews/block.json
 msgctxt "block description"
-msgid "Google and Facebook reviews stored on this site, as a grid, a carousel or just the rating."
-msgstr "Opinie z Google i Facebooka zapisane na tej stronie: siatka, karuzela albo sama ocena."
+msgid "Google reviews stored on this site, as a grid, a carousel or just the rating."
+msgstr "Opinie z Google zapisane na tej stronie: siatka, karuzela albo sama ocena."
 
 #: src/blocks/reviews/block.json
 msgctxt "block keyword"
@@ -817,11 +809,6 @@ msgstr "opinie"
 msgctxt "block keyword"
 msgid "google"
 msgstr "google"
-
-#: src/blocks/reviews/block.json
-msgctxt "block keyword"
-msgid "facebook"
-msgstr "facebook"
 
 #: src/blocks/reviews/block.json
 msgctxt "block keyword"

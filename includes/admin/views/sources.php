@@ -18,7 +18,6 @@ defined( 'ABSPATH' ) || exit;
 
 $isurev_post_url  = admin_url( 'admin-post.php' );
 $isurev_auto      = Plugin::license()->has( 'auto_sync' );
-$isurev_facebook  = Plugin::license()->has( 'facebook' );
 $isurev_has_demo  = in_array( 'demo', array_column( $sources, 'provider' ), true );
 $isurev_intervals = array(
 	'daily'  => __( 'Once a day', 'isudev-reviews' ),
@@ -146,9 +145,6 @@ $isurev_intervals = array(
 				<p class="description" id="isurev-link-help">
 					<?php esc_html_e( 'Find your business in Google Maps, click Share, then Copy link, and paste it here.', 'isudev-reviews' ); ?>
 					<a href="https://www.google.com/maps" target="_blank" rel="noopener"><?php esc_html_e( 'Open Google Maps', 'isudev-reviews' ); ?></a>
-					<?php if ( $isurev_facebook ) : ?>
-						<br><?php esc_html_e( 'For Facebook reviews paste the numeric ID of your page instead.', 'isudev-reviews' ); ?>
-					<?php endif; ?>
 				</p>
 				<details class="isurev-more-options" <?php echo 'cloud' !== ( $form['provider'] ?? 'cloud' ) ? 'open' : ''; ?>>
 					<summary><?php esc_html_e( 'More options', 'isudev-reviews' ); ?></summary>
@@ -169,7 +165,7 @@ $isurev_intervals = array(
 
 	<?php if ( ! $isurev_auto && Plugin::link( 'pricing' ) ) : ?>
 		<p class="isurev-upsell">
-			<?php esc_html_e( 'The free version fetches the 8 newest reviews when you click. Pro updates them every day by itself, with the full history, Facebook and more businesses.', 'isudev-reviews' ); ?>
+			<?php esc_html_e( 'The free version fetches the 8 newest reviews when you click. Pro updates them every day by itself, with the full history and more businesses.', 'isudev-reviews' ); ?>
 			<a href="<?php echo esc_url( Plugin::link( 'pricing' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Get Pro', 'isudev-reviews' ); ?></a>
 		</p>
 	<?php endif; ?>

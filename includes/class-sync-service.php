@@ -116,6 +116,7 @@ final class Sync_Service {
 	 * @param \WP_Error $error     Error.
 	 */
 	private function fail( int $source_id, \WP_Error $error ): \WP_Error {
+		$error = Api_Errors::readable( $error );
 		$this->sources->update(
 			$source_id,
 			array(

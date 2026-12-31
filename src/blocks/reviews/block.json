@@ -2,11 +2,11 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "isudev-reviews/reviews",
-	"version": "0.1.0",
+	"version": "0.6.0",
 	"title": "Reviews",
 	"category": "widgets",
 	"icon": "star-filled",
-	"description": "Google and Facebook reviews stored on this site, as a grid or carousel.",
+	"description": "Google and Facebook reviews stored on this site, as a grid, a carousel or just the rating.",
 	"keywords": [ "reviews", "google", "facebook", "testimonials", "opinie" ],
 	"textdomain": "isudev-reviews",
 	"supports": {
@@ -27,7 +27,7 @@
 		"template": { "type": "string", "default": "" },
 		"layout": {
 			"type": "string",
-			"enum": [ "grid", "slider" ],
+			"enum": [ "grid", "slider", "badge" ],
 			"default": "grid"
 		},
 		"columns": { "type": "integer", "default": 3 },
@@ -35,7 +35,9 @@
 		"minRating": { "type": "integer", "default": 4 },
 		"textLines": { "type": "integer", "default": 5 },
 		"showSummary": { "type": "boolean", "default": true },
-		"withText": { "type": "boolean", "default": true }
+		"withText": { "type": "boolean", "default": true },
+		"showPhotos": { "type": "boolean", "default": true },
+		"showReviewLink": { "type": "boolean", "default": false }
 	},
 	"example": {},
 	"editorScript": "file:./index.js",

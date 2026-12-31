@@ -12,6 +12,7 @@
 	margin: 0;
 	padding: 2rem;
 	border-radius: var(--isurev-radius, 20px);
+	color: var(--isurev-card-color, var(--wp--preset--color--contrast, #1e1e1e));
 	background: color-mix(in srgb, var(--isurev-accent) 8%, var(--wp--preset--color--base, #fff));
 }
 

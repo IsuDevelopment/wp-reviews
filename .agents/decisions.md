@@ -4,6 +4,19 @@ Newest first, append-only: a changed decision gets a new entry that says what it
 
 Format: `## YYYY-MM-DD: title`, then **Decision**, **Why**, **Decided by**, **Affects**.
 
+## 2026-12-31: One field to connect a business, limits explained in words (0.6.0)
+
+- **Decision:** the add form is one field for a Google Maps link. `Place_Id` computes the Place ID from the `0x…:0x…` pair in the link (base64url of a protobuf with two fixed64 numbers) and follows short links on Google's hosts only. Platform is detected from the input. The provider choice moved to "More options", name and interval are editable per source, the API URL and Google key moved to "Advanced".
+- **Decision:** a source is deleted again when its first import fails, with the pasted link kept in the form. On the free version the form is hidden once the one source is used.
+- **Decision:** Pro turns daily sync on for existing sources and is the default for new ones.
+- **Decision:** `Api_Errors` maps API codes to translated texts; the platform's English message is shown only for unknown codes.
+- **Decision:** `.isurev-stars` has `width: max-content`. Stretched in a flex column, its gradient spanned the card and 3 stars looked like 5.
+- **Decision:** the updater requires the built ZIP and uses only the latest-release strategy.
+- **Left out on purpose:** review schema markup (Google does not show stars for reviews a business publishes about itself), shortcode, more templates.
+- **Why:** site owners do not know what a Place ID is, a wrong one blocked the only free source, and Pro did nothing until each source was deleted and added again.
+- **Decided by:** agent, on the user's request to test, fix and simplify the plugin.
+- **Affects:** `class-place-id.php`, `class-api-errors.php`, `includes/admin/*`, `class-source-repository.php`, `class-renderer.php`, block, `class-update-checker.php`, `Plugin::has()`.
+
 ## 2026-12-29: Cards set their own box-sizing (0.5.0)
 
 - **Decision:** `.isurev-card` and `.isurev-spot` use `box-sizing: border-box`. New templates with `height: 100%` and padding must do the same.

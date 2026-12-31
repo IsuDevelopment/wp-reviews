@@ -81,7 +81,7 @@ final class Cli {
 	 * : google or facebook.
 	 *
 	 * <external_id>
-	 * : Google Place ID or Facebook page ID.
+	 * : Google Maps link, Google Place ID or Facebook page ID.
 	 *
 	 * [--provider=<provider>]
 	 * : cloud or google_places.
@@ -108,6 +108,15 @@ final class Cli {
 	 */
 	public function source_add( array $args, array $assoc_args ): void {
 		list( $platform, $external_id ) = $args;
+
+		// A pasted link works like in the admin; other IDs pass through for custom providers.
+		if ( \str_contains( $external_id, '/' ) ) {
+			$parsed = Place_Id::parse( $external_id );
+			if ( \is_wp_error( $parsed ) ) {
+				\WP_CLI::error( $parsed->get_error_message() );
+			}
+			list( 'platform' => $platform, 'external_id' => $external_id ) = $parsed;
+		}
 
 		$id = ( new Source_Repository() )->create(
 			array(

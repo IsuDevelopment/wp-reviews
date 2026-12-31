@@ -8,6 +8,7 @@
  * @var string                              $current
  */
 
+use IsuDev\Reviews\Plugin;
 use IsuDev\Reviews\Renderer;
 use IsuDev\Reviews\Templates;
 
@@ -94,7 +95,7 @@ $isurev_summary = array(
 					<?php if ( $current === $isurev_template['slug'] ) : ?>
 						<span class="isurev-status isurev-status--ok"><?php esc_html_e( 'Default', 'isudev-reviews' ); ?></span>
 					<?php elseif ( $isurev_locked ) : ?>
-						<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=isudev-reviews-settings' ) ); ?>"><?php esc_html_e( 'Unlock with Pro', 'isudev-reviews' ); ?></a>
+						<a class="button" href="<?php echo esc_url( Plugin::link( 'pricing' ) ? Plugin::link( 'pricing' ) : admin_url( 'admin.php?page=isudev-reviews-settings' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Unlock with Pro', 'isudev-reviews' ); ?></a>
 					<?php else : ?>
 						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 							<?php wp_nonce_field( 'isurev_set_template' ); ?>

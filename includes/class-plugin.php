@@ -111,6 +111,25 @@ final class Plugin {
 	}
 
 	/**
+	 * Whether the license includes a feature. For visitors only the stored state counts: a stale license
+	 * must never make a page view wait for the API. The hourly cron and the admin keep the state fresh.
+	 *
+	 * @param string $feature One of FEATURES.
+	 */
+	public static function has( string $feature ): bool {
+		$can_refresh = \is_admin() || \wp_doing_cron() || ( \defined( 'REST_REQUEST' ) && REST_REQUEST ) || ( \defined( 'WP_CLI' ) && WP_CLI );
+		if ( $can_refresh ) {
+			return self::license()->has( $feature );
+		}
+
+		$state = (array) \get_option( self::cloud()->config()->option( 'license' ), array() );
+		$has   = 'active' === ( $state['status'] ?? '' ) && \in_array( $feature, (array) ( $state['features'] ?? array() ), true );
+
+		/** This filter is documented in the SDK's License::has(). */
+		return (bool) \apply_filters( 'isurev_has_feature', $has, $feature );
+	}
+
+	/**
 	 * License state (tier, features).
 	 */
 	public static function license(): License {

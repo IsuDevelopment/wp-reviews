@@ -2,7 +2,7 @@
 
 ## Release
 
-1. Bump the version in `isudev-reviews.php` (header and `const VERSION`), `readme.txt` (`Stable tag` + a `= X.Y.Z =` changelog section) and `package.json`.
+1. Bump the version in `isudev-reviews.php` (header and `const VERSION`), `readme.txt` (`Stable tag` + a `= X.Y.Z =` changelog section), `package.json` and `src/blocks/reviews/block.json` (WordPress puts that one on the CSS URL; not bumped, browsers keep the old styles).
 2. `composer check`, `npm run build`, commit to `main`, push.
 3. `git tag vX.Y.Z && git push origin vX.Y.Z` (or run the workflow by hand). `.github/workflows/release.yml` validates the versions, builds the block, zips the `package.json` `files` list as `isudev-reviews-X.Y.Z.zip` and creates the GitHub release with the changelog.
 4. To check an update by hand on the test site: an `eval-file` that builds the checker (`PucFactory::buildUpdateChecker( Update_Checker::REPOSITORY_URL, … )`, `enableReleaseAssets()`), `checkForUpdates()`, then `Plugin_Upgrader->upgrade( 'isudev-reviews/isudev-reviews.php' )` and `wp plugin activate isudev-reviews` (the upgrader leaves it inactive; the dashboard reactivates it). Plain `wp plugin update` does not see the update, because the checker only registers in admin and cron requests.
@@ -32,7 +32,7 @@ wp i18n make-json languages --no-purge --use-map=bin/i18n-map.json   # WP-CLI 3:
 
 ## Demo data (no API)
 
-Local sites cannot register with the cloud API, so use the demo source: admin → Reviews → Sources → **Import demo reviews**, or `wp isurev demo`. It imports 30 fictional reviews (`assets/demo/reviews.json`: ratings 2–5, Polish/English/Norwegian, some without text, some with owner replies, dates spread over the last 8 months). As a Facebook source (`wp isurev source-add facebook isurev-demo --provider=demo`) the stars become recommendations. Edit the JSON to test edge cases; delete the demo source when done.
+Local sites cannot register with the cloud API, so use the demo source: admin → Reviews → Sources → **Try it with 30 sample reviews** (shown while there is no source), or `wp isurev demo`. It imports 30 fictional reviews (`assets/demo/reviews.json`: ratings 2–5, Polish/English/Norwegian, some without text, some with owner replies, dates spread over the last 8 months). As a Facebook source (`wp isurev source-add facebook isurev-demo --provider=demo`) the stars become recommendations. Edit the JSON to test edge cases; delete the demo source when done.
 
 ## API environments
 
@@ -70,7 +70,7 @@ From `~/Other Projects/isudev-platform`:
 
 ## Debugging: error → cause → fix
 
-SDK errors are `isurev_api_<code>` where `<code>` is the platform's error code. The message is stored on the source (`wp isurev sources` → `status error`, admin → Sources).
+The admin shows readable messages from `Api_Errors`; `<code>` is only visible on the `WP_Error` (REST, `wp eval`). SDK errors are `isurev_api_<code>` where `<code>` is the platform's error code. The message is stored on the source (`wp isurev sources` → `status error`, admin → Sources).
 
 | Message or code | Cause | Fix |
 | --- | --- | --- |
@@ -89,6 +89,8 @@ SDK errors are `isurev_api_<code>` where `<code>` is the platform's error code. 
 | Source synced but no new reviews | Free re-fetches the newest 8 and dedupes; `cached: true` within 7 days | Expected |
 | Block shows nothing | All reviews hidden, `minRating` too high, `withText` filter, wrong `sourceIds`, or `build/` missing | Check attributes; `npm run build` |
 | Pro template renders as Classic | No `pro_templates` feature | Expected without Pro (`Templates::resolve`) |
+| Pro key saved during an API outage stays "not active" | The SDK keeps a failed check for 12 h | Settings → **Check again**; the hourly cron also retries |
+| Updater finds no update although a release exists | The release has no `isudev-reviews-X.Y.Z.zip` | Attach the ZIP (run the release workflow); by design the source archive is never installed |
 | Updater fatal `Class "Parsedown" not found` | Plugin Update Checker's own `vendor/` folder missing (an unanchored `vendor/` in `.gitignore` dropped it before 0.3.1) | `.gitignore` uses `/vendor/`; CI fails on untracked files in `vendor-prefixed/` |
 | Cron never syncs | No `auto_sync`, interval `off`, or WP-Cron disabled | `wp cron event list`, `wp isurev sources` (interval) |
 

@@ -96,7 +96,7 @@ final class Templates {
 	 * @param array<string, mixed> $template Template data.
 	 */
 	public static function is_locked( array $template ): bool {
-		return 'pro' === $template['tier'] && ! Plugin::license()->has( 'pro_templates' );
+		return 'pro' === $template['tier'] && ! Plugin::has( 'pro_templates' );
 	}
 
 	/**

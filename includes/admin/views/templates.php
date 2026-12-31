@@ -8,6 +8,7 @@
  * @var string                              $current
  */
 
+use IsuDev\Reviews\Plugin;
 use IsuDev\Reviews\Renderer;
 use IsuDev\Reviews\Templates;
 
@@ -28,11 +29,11 @@ $isurev_sample  = array(
 	),
 	array(
 		'id'             => 9002,
-		'platform'       => 'facebook',
+		'platform'       => 'google',
 		'author_name'    => 'Marek Nowak',
 		'author_avatar'  => '',
-		'rating'         => null,
-		'recommendation' => 'positive',
+		'rating'         => 5,
+		'recommendation' => '',
 		'content'        => __( 'Great service and good prices. My PC runs like new after the upgrade.', 'isudev-reviews' ),
 		'reply_content'  => __( 'Thank you, Marek!', 'isudev-reviews' ),
 		'published_at'   => gmdate( 'Y-m-d H:i:s', $isurev_now - 40 * DAY_IN_SECONDS ),
@@ -52,7 +53,7 @@ $isurev_sample  = array(
 $isurev_summary = array(
 	'rating'    => 4.8,
 	'count'     => 132,
-	'platforms' => array( 'google', 'facebook' ),
+	'platforms' => array( 'google' ),
 );
 ?>
 <div class="wrap isurev-admin">
@@ -94,7 +95,7 @@ $isurev_summary = array(
 					<?php if ( $current === $isurev_template['slug'] ) : ?>
 						<span class="isurev-status isurev-status--ok"><?php esc_html_e( 'Default', 'isudev-reviews' ); ?></span>
 					<?php elseif ( $isurev_locked ) : ?>
-						<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=isudev-reviews-settings' ) ); ?>"><?php esc_html_e( 'Unlock with Pro', 'isudev-reviews' ); ?></a>
+						<a class="button" href="<?php echo esc_url( Plugin::link( 'pricing' ) ? Plugin::link( 'pricing' ) : admin_url( 'admin.php?page=isudev-reviews-settings' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Unlock with Pro', 'isudev-reviews' ); ?></a>
 					<?php else : ?>
 						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 							<?php wp_nonce_field( 'isurev_set_template' ); ?>

@@ -89,7 +89,7 @@ final class Review_Repository {
 	/**
 	 * Visible reviews for display. Pinned first, then newest.
 	 *
-	 * @param array{source_ids?: int[], limit?: int, min_rating?: int, with_text?: bool, include_hidden?: bool, offset?: int} $args Query args.
+	 * @param array{source_ids?: int[], limit?: int, min_rating?: int, with_text?: bool, include_hidden?: bool, offset?: int, status?: string, rating?: int, search?: string} $args Query args.
 	 * @return array<int, array<string, mixed>>
 	 */
 	public function query( array $args = array() ): array {
@@ -146,6 +146,27 @@ final class Review_Repository {
 	 * @param bool  $hidden Hide when true.
 	 */
 	public function set_hidden( array $ids, bool $hidden ): void {
+		$this->set_flag( 'is_hidden', $ids, $hidden );
+	}
+
+	/**
+	 * Pins reviews to the start of every block, or unpins them.
+	 *
+	 * @param int[] $ids    Review IDs.
+	 * @param bool  $pinned Pin when true.
+	 */
+	public function set_pinned( array $ids, bool $pinned ): void {
+		$this->set_flag( 'is_pinned', $ids, $pinned );
+	}
+
+	/**
+	 * Sets an admin flag.
+	 *
+	 * @param string $column is_hidden|is_pinned.
+	 * @param int[]  $ids    Review IDs.
+	 * @param bool   $value  Value.
+	 */
+	private function set_flag( string $column, array $ids, bool $value ): void {
 		global $wpdb;
 
 		$ids = \array_filter( \array_map( 'absint', $ids ) );
@@ -155,8 +176,8 @@ final class Review_Repository {
 
 		$wpdb->query(
 			$wpdb->prepare(
-				'UPDATE ' . Schema::reviews_table() . ' SET is_hidden = %d WHERE id IN (' . \implode( ',', \array_fill( 0, \count( $ids ), '%d' ) ) . ')',
-				(int) $hidden,
+				'UPDATE ' . Schema::reviews_table() . " SET {$column} = %d WHERE id IN (" . \implode( ',', \array_fill( 0, \count( $ids ), '%d' ) ) . ')',
+				(int) $value,
 				...$ids
 			)
 		);
@@ -188,6 +209,28 @@ final class Review_Repository {
 			// Facebook recommendations have no star rating; count positive ones as 5.
 			$where[]  = "( r.rating >= %d OR ( r.rating IS NULL AND r.recommendation = 'positive' ) )";
 			$params[] = (int) $args['min_rating'];
+		}
+
+		$status = array(
+			'visible' => 'r.is_hidden = 0',
+			'hidden'  => 'r.is_hidden = 1',
+			'pinned'  => 'r.is_pinned = 1',
+		);
+		if ( isset( $status[ $args['status'] ?? '' ] ) ) {
+			$where[] = $status[ $args['status'] ];
+		}
+
+		if ( ! empty( $args['rating'] ) ) {
+			$where[]  = 'r.rating = %d';
+			$params[] = (int) $args['rating'];
+		}
+
+		if ( '' !== (string) ( $args['search'] ?? '' ) ) {
+			global $wpdb;
+			$like     = '%' . $wpdb->esc_like( (string) $args['search'] ) . '%';
+			$where[]  = '( r.author_name LIKE %s OR r.content LIKE %s )';
+			$params[] = $like;
+			$params[] = $like;
 		}
 
 		if ( ! empty( $args['with_text'] ) ) {

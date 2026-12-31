@@ -50,6 +50,14 @@ final class Cron {
 	 * Syncs due sources. Few per tick so one slow API call can't stall WP-Cron.
 	 */
 	public static function tick(): void {
+		// The SDK keeps a failed first check for 12 hours; a short outage must not cost a paying site that long.
+		if ( 'error' === Plugin::license()->state()['status'] ) {
+			Plugin::license()->refresh();
+			if ( Plugin::license()->has( 'auto_sync' ) ) {
+				( new Source_Repository() )->enable_auto_sync();
+			}
+		}
+
 		if ( ! Plugin::license()->has( 'auto_sync' ) ) {
 			return;
 		}

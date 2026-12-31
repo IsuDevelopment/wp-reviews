@@ -9,6 +9,7 @@ import {
 	PanelBody,
 	Placeholder,
 	RangeControl,
+	SelectControl,
 	ToggleControl,
 	ToggleGroupControl as StableToggleGroupControl,
 	ToggleGroupControlOption as StableToggleGroupControlOption,
@@ -26,6 +27,7 @@ const ToggleGroupControl =
 const ToggleGroupControlOption =
 	StableToggleGroupControlOption || ExperimentalToggleGroupControlOption;
 
+const PLATFORMS = { google: 'Google', facebook: 'Facebook' };
 const ADMIN_SOURCES_URL = 'admin.php?page=isudev-reviews-sources';
 
 function useRestList( path ) {
@@ -102,7 +104,10 @@ export default function Edit( { attributes, setAttributes } ) {
 		textLines,
 		showSummary,
 		withText,
+		showPhotos,
+		showReviewLink,
 	} = attributes;
+	const isBadge = layout === 'badge';
 	const blockProps = useBlockProps();
 	const sources = useRestList( '/isudev-reviews/v1/sources' );
 	const templates = useRestList( '/isudev-reviews/v1/templates' );
@@ -114,54 +119,27 @@ export default function Edit( { attributes, setAttributes } ) {
 				: sourceIds.filter( ( sourceId ) => sourceId !== id ),
 		} );
 
+	// Choosing sources only matters when there is a choice.
+	const hasSourceChoice = sources?.length > 1 || sourceIds.length > 0;
+
 	const inspector = (
 		<InspectorControls>
-			<PanelBody title={ __( 'Sources', 'isudev-reviews' ) }>
-				{ sources?.length === 0 && (
+			{ sources?.length === 0 && (
+				<PanelBody>
 					<p>
 						<a href={ ADMIN_SOURCES_URL }>
 							{ __(
-								'Add a review source first.',
+								'Connect your Google reviews first.',
 								'isudev-reviews'
 							) }
 						</a>
 					</p>
-				) }
-				{ sources?.map( ( source ) => (
-					<CheckboxControl
-						key={ source.id }
-						label={ `${ source.name } (${ source.platform })` }
-						help={ sprintf(
-							/* translators: %d: number of stored reviews. */
-							__( '%d stored reviews', 'isudev-reviews' ),
-							source.stored
-						) }
-						checked={ sourceIds.includes( source.id ) }
-						onChange={ ( checked ) =>
-							toggleSource( source.id, checked )
-						}
-						__nextHasNoMarginBottom
-					/>
-				) ) }
-				{ sources?.length > 0 && (
-					<p className="components-base-control__help">
-						{ __(
-							'None selected shows all sources.',
-							'isudev-reviews'
-						) }
-					</p>
-				) }
-			</PanelBody>
-			<PanelBody title={ __( 'Template', 'isudev-reviews' ) }>
-				<TemplatePicker
-					templates={ templates }
-					value={ template }
-					onChange={ ( slug ) => setAttributes( { template: slug } ) }
-				/>
-			</PanelBody>
+				</PanelBody>
+			) }
 			<PanelBody title={ __( 'Layout', 'isudev-reviews' ) }>
 				<ToggleGroupControl
 					label={ __( 'Layout', 'isudev-reviews' ) }
+					hideLabelFromVision
 					value={ layout }
 					onChange={ ( value ) => setAttributes( { layout: value } ) }
 					isBlock
@@ -176,71 +154,173 @@ export default function Edit( { attributes, setAttributes } ) {
 						value="slider"
 						label={ __( 'Carousel', 'isudev-reviews' ) }
 					/>
+					<ToggleGroupControlOption
+						value="badge"
+						label={ __( 'Rating only', 'isudev-reviews' ) }
+					/>
 				</ToggleGroupControl>
-				<RangeControl
-					label={ __( 'Columns', 'isudev-reviews' ) }
-					value={ columns }
-					onChange={ ( value ) =>
-						setAttributes( { columns: value } )
-					}
-					min={ 1 }
-					max={ 6 }
-					__next40pxDefaultSize
-					__nextHasNoMarginBottom
-				/>
+				{ ! isBadge && (
+					<>
+						<RangeControl
+							label={ __( 'Columns', 'isudev-reviews' ) }
+							help={ __(
+								'Fewer on narrow screens.',
+								'isudev-reviews'
+							) }
+							value={ columns }
+							onChange={ ( value ) =>
+								setAttributes( { columns: value } )
+							}
+							min={ 1 }
+							max={ 6 }
+							__next40pxDefaultSize
+							__nextHasNoMarginBottom
+						/>
+						<ToggleControl
+							label={ __(
+								'Show rating summary',
+								'isudev-reviews'
+							) }
+							checked={ showSummary }
+							onChange={ ( value ) =>
+								setAttributes( { showSummary: value } )
+							}
+							__nextHasNoMarginBottom
+						/>
+					</>
+				) }
 				<ToggleControl
-					label={ __( 'Show rating summary', 'isudev-reviews' ) }
-					checked={ showSummary }
-					onChange={ ( value ) =>
-						setAttributes( { showSummary: value } )
-					}
-					__nextHasNoMarginBottom
-				/>
-			</PanelBody>
-			<PanelBody title={ __( 'Filters', 'isudev-reviews' ) }>
-				<RangeControl
-					label={ __( 'Number of reviews', 'isudev-reviews' ) }
-					value={ limit }
-					onChange={ ( value ) => setAttributes( { limit: value } ) }
-					min={ 1 }
-					max={ 100 }
-					__next40pxDefaultSize
-					__nextHasNoMarginBottom
-				/>
-				<RangeControl
-					label={ __( 'Minimum rating', 'isudev-reviews' ) }
-					value={ minRating }
-					onChange={ ( value ) =>
-						setAttributes( { minRating: value } )
-					}
-					min={ 0 }
-					max={ 5 }
-					__next40pxDefaultSize
-					__nextHasNoMarginBottom
-				/>
-				<RangeControl
 					label={ __(
-						'Visible lines before "Read more"',
+						'Show the “Write a review” button',
 						'isudev-reviews'
 					) }
-					value={ textLines }
+					help={ __(
+						'Opens the review form of your business on Google. Not shown for sample reviews.',
+						'isudev-reviews'
+					) }
+					checked={ showReviewLink }
 					onChange={ ( value ) =>
-						setAttributes( { textLines: value } )
-					}
-					min={ 2 }
-					max={ 20 }
-					__next40pxDefaultSize
-					__nextHasNoMarginBottom
-				/>
-				<ToggleControl
-					label={ __( 'Only reviews with text', 'isudev-reviews' ) }
-					checked={ withText }
-					onChange={ ( value ) =>
-						setAttributes( { withText: value } )
+						setAttributes( { showReviewLink: value } )
 					}
 					__nextHasNoMarginBottom
 				/>
 			</PanelBody>
+			{ ! isBadge && (
+				<PanelBody title={ __( 'Which reviews', 'isudev-reviews' ) }>
+					<RangeControl
+						label={ __( 'Number of reviews', 'isudev-reviews' ) }
+						value={ limit }
+						onChange={ ( value ) =>
+							setAttributes( { limit: value } )
+						}
+						min={ 1 }
+						max={ 100 }
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+					/>
+					<SelectControl
+						label={ __( 'Rating', 'isudev-reviews' ) }
+						value={ String( minRating <= 1 ? 0 : minRating ) }
+						options={ [
+							{
+								value: '0',
+								label: __( 'All ratings', 'isudev-reviews' ),
+							},
+							...[ 2, 3, 4 ].map( ( rating ) => ( {
+								value: String( rating ),
+								label: sprintf(
+									/* translators: %d: number of stars. */
+									__( '%d stars and more', 'isudev-reviews' ),
+									rating
+								),
+							} ) ),
+							{
+								value: '5',
+								label: __( 'Only 5 stars', 'isudev-reviews' ),
+							},
+						] }
+						onChange={ ( value ) =>
+							setAttributes( { minRating: Number( value ) } )
+						}
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+					/>
+					<ToggleControl
+						label={ __(
+							'Only reviews with text',
+							'isudev-reviews'
+						) }
+						checked={ withText }
+						onChange={ ( value ) =>
+							setAttributes( { withText: value } )
+						}
+						__nextHasNoMarginBottom
+					/>
+				</PanelBody>
+			) }
+			{ hasSourceChoice && (
+				<PanelBody title={ __( 'Sources', 'isudev-reviews' ) }>
+					{ sources?.map( ( source ) => (
+						<CheckboxControl
+							key={ source.id }
+							label={ `${ source.name } (${
+								PLATFORMS[ source.platform ] || source.platform
+							})` }
+							checked={ sourceIds.includes( source.id ) }
+							onChange={ ( checked ) =>
+								toggleSource( source.id, checked )
+							}
+							__nextHasNoMarginBottom
+						/>
+					) ) }
+					<p className="components-base-control__help">
+						{ __(
+							'None selected shows all sources.',
+							'isudev-reviews'
+						) }
+					</p>
+				</PanelBody>
+			) }
+			{ ! isBadge && (
+				<PanelBody
+					title={ __( 'Card', 'isudev-reviews' ) }
+					initialOpen={ false }
+				>
+					<TemplatePicker
+						templates={ templates }
+						value={ template }
+						onChange={ ( slug ) =>
+							setAttributes( { template: slug } )
+						}
+					/>
+					<RangeControl
+						label={ __(
+							'Visible lines before "Read more"',
+							'isudev-reviews'
+						) }
+						value={ textLines }
+						onChange={ ( value ) =>
+							setAttributes( { textLines: value } )
+						}
+						min={ 2 }
+						max={ 20 }
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+					/>
+					<ToggleControl
+						label={ __( 'Show reviewer photos', 'isudev-reviews' ) }
+						help={ __(
+							'Photos load from Google servers. When off, visitors see initials and nothing is requested from Google.',
+							'isudev-reviews'
+						) }
+						checked={ showPhotos }
+						onChange={ ( value ) =>
+							setAttributes( { showPhotos: value } )
+						}
+						__nextHasNoMarginBottom
+					/>
+				</PanelBody>
+			) }
 		</InspectorControls>
 	);
 
@@ -256,10 +336,18 @@ export default function Edit( { attributes, setAttributes } ) {
 						icon="star-filled"
 						label={ __( 'Reviews', 'isudev-reviews' ) }
 						instructions={ __(
-							'No reviews match these settings yet. Add a source and sync it under Reviews › Sources.',
+							'There are no reviews to show with these settings.',
 							'isudev-reviews'
 						) }
-					/>
+					>
+						<Button
+							variant="primary"
+							href={ ADMIN_SOURCES_URL }
+							__next40pxDefaultSize
+						>
+							{ __( 'Manage sources', 'isudev-reviews' ) }
+						</Button>
+					</Placeholder>
 				) }
 			/>
 		</div>

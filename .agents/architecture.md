@@ -10,7 +10,8 @@
 | Providers | `includes/providers/*` | `Provider` interface: `cloud` (isuDev API, default), `google_places` (owner's own key, max 5 reviews) and `demo` (30 sample reviews from `assets/demo/reviews.json`, no API; one demo source via `Demo_Provider::ensure_source()`, not counted against the free one-source limit). More via `isurev_providers` |
 | Sync | `class-sync-service.php`, `class-cron.php` | Provider → upsert → source meta/status; Pro cron every hour, max 3 due sources per tick |
 | Render | `src/blocks/reviews/*`, `class-block.php`, `class-renderer.php`, `class-templates.php`, `templates/*` | Block (apiVersion 3, server-rendered), summary + cards through a template folder |
-| Admin | `includes/admin/*` | Menu (Reviews, Sources, Templates, Settings), `admin-post.php` handlers with nonces, list table |
+| Input and errors | `class-place-id.php`, `class-api-errors.php` | Pasted Google Maps or Facebook link → platform + ID; API error codes → translated messages for the site owner |
+| Admin | `includes/admin/*`, `assets/admin.js` | Menu (Reviews, Sources, Templates, Settings), `admin-post.php` handlers with nonces, list table |
 | REST | `class-rest-controller.php` | Editor/admin data: sources, templates, manual sync. SDK adds `site-verify` |
 | CLI | `class-cli.php` (+ SDK `register`, `license`) | Everything admins do, scriptable |
 | SDK (vendored) | `vendor-prefixed/isudev/plugin-sdk` | Site registration, API client, license cache. Source: `~/Other Projects/isudev-plugin-sdk` |
@@ -56,7 +57,9 @@ So the site must be **reachable from the internet** (no `.local`, no basic auth 
 ## Invariants
 
 - No raw secrets anywhere visible (UI, REST, CLI output, logs).
-- The front end never calls the API; pages render from the tables only.
+- The front end never calls the API; pages render from the tables only. Code that runs while rendering asks `Plugin::has()`, never `Plugin::license()->has()` (that one may refresh over HTTP).
+- A block without chosen sources shows every real source; the demo source only until a real one has synced. IDs of deleted sources are ignored (`Source_Repository::for_display`).
+- The admin never keeps a source whose first import failed.
 - Upserts never reset admin flags.
 - `Schema::DB_VERSION` bumps with any table change; `maybe_upgrade()` runs `dbDelta` on boot.
 - Every API error reaches the admin as a readable message on the source.

@@ -31,7 +31,13 @@ final class Update_Checker {
 		if ( \method_exists( $checker, 'getVcsApi' ) ) {
 			$vcs_api = $checker->getVcsApi();
 			if ( \is_object( $vcs_api ) && \method_exists( $vcs_api, 'enableReleaseAssets' ) ) {
-				$vcs_api->enableReleaseAssets();
+				// Only our built ZIP. A release without it must mean "no update": the library would otherwise
+				// install GitHub's source archive, or a tag or branch, which have no build/.
+				$vcs_api->enableReleaseAssets( '/^isudev-reviews-[\d.]+\.zip$/', $vcs_api::REQUIRE_RELEASE_ASSETS );
+				$checker->addFilter(
+					'vcs_update_detection_strategies',
+					static fn( array $strategies ): array => \array_intersect_key( $strategies, array( $vcs_api::STRATEGY_LATEST_RELEASE => true ) )
+				);
 			}
 		}
 	}

@@ -14,7 +14,7 @@ use IsuDev\Reviews\Plugin;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Fetches through the isuDev Reviews API. Free tier: Google, 8 newest, 4 fresh imports per 30 days (server-side limits; repeats within 7 days come from the API cache and are free). Pro: full history, Facebook.
+ * Fetches through the isuDev Reviews API. Free tier: Google, 8 newest, 4 fresh imports per 30 days (server-side limits; repeats within 7 days come from the API cache and are free). Pro: full history.
  */
 final class Cloud_Provider implements Provider {
 
@@ -41,7 +41,8 @@ final class Cloud_Provider implements Provider {
 	 * {@inheritDoc}
 	 */
 	public function platforms(): array {
-		return array( 'google', 'facebook' );
+		// No Facebook until the platform can connect a customer's page. Existing Facebook sources still sync.
+		return array( 'google' );
 	}
 
 	/**

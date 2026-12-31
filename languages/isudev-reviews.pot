@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-28T20:53:23+00:00\n"
-"Project-Id-Version: IsuDev Reviews 0.5.0\n"
+"POT-Creation-Date: 2026-12-31T12:52:21+00:00\n"
+"Project-Id-Version: IsuDev Reviews 0.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-reviews\n"
 "X-Domain: isudev-reviews\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the plugin
 #: isudev-reviews.php:5
-msgid "Google and Facebook reviews stored locally and shown with Gutenberg blocks. Free quick import, Pro auto-sync and templates."
+msgid "Google reviews stored locally and shown with Gutenberg blocks. Free quick import, Pro auto-sync and templates."
 msgstr ""
 
 #. Author of the plugin
@@ -39,78 +39,117 @@ msgstr ""
 msgid "https://isudev.com"
 msgstr ""
 
-#: includes/admin/class-admin.php:51
-#: includes/admin/views/reviews.php:15
-#: src/blocks/reviews/edit.js:257
+#: includes/admin/class-admin.php:52
+#: includes/admin/class-admin.php:461
+#: includes/admin/views/reviews.php:22
+#: src/blocks/reviews/edit.js:337
 msgid "Reviews"
 msgstr ""
 
-#: includes/admin/class-admin.php:53
+#: includes/admin/class-admin.php:54
 msgid "All reviews"
 msgstr ""
 
-#: includes/admin/class-admin.php:54
-#: src/blocks/reviews/edit.js:119
+#: includes/admin/class-admin.php:55
+#: src/blocks/reviews/edit.js:262
 msgid "Sources"
 msgstr ""
 
-#: includes/admin/class-admin.php:55
-#: includes/admin/views/templates.php:59
+#: includes/admin/class-admin.php:56
+#: includes/admin/views/templates.php:60
 msgid "Templates"
 msgstr ""
 
-#: includes/admin/class-admin.php:56
-#: includes/admin/class-admin.php:132
+#: includes/admin/class-admin.php:57
+#: includes/admin/class-admin.php:191
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/class-admin.php:135
-#: includes/admin/views/settings.php:43
-#: includes/admin/views/sources.php:111
+#: includes/admin/class-admin.php:194
+#: includes/admin/views/settings.php:68
+#: includes/admin/views/sources.php:169
 msgid "Get Pro"
 msgstr ""
 
-#: includes/admin/class-admin.php:159
-msgid "Choose a platform, a provider that supports it and an ID."
+#: includes/admin/class-admin.php:234
+#: includes/class-place-id.php:137
+msgid "Facebook reviews are not available yet. Paste a Google Maps link to your business."
 msgstr ""
 
-#: includes/admin/class-admin.php:165
+#: includes/admin/class-admin.php:243
 msgid "The free version supports one source. Upgrade to Pro for more."
 msgstr ""
 
-#: includes/admin/class-admin.php:213
+#: includes/admin/class-admin.php:282
+msgid "Source saved."
+msgstr ""
+
+#: includes/admin/class-admin.php:313
 msgid "Source and its reviews deleted."
 msgstr ""
 
-#: includes/admin/class-admin.php:222
+#: includes/admin/class-admin.php:329
 msgid "Settings saved."
 msgstr ""
 
-#: includes/admin/class-admin.php:235
+#: includes/admin/class-admin.php:355
+msgid "Pro is active. Your reviews now update by themselves, once a day."
+msgstr ""
+
+#: includes/admin/class-admin.php:369
+msgid "Your license has expired. Reviews stay on your site, but no longer update by themselves. Renew it in your isuDev account."
+msgstr ""
+
+#: includes/admin/class-admin.php:371
+msgid "This license is already used on all its sites. Free a site in your isuDev account, then check again."
+msgstr ""
+
+#: includes/admin/class-admin.php:373
+msgid "The license could not be checked. isuDev Cloud has to reach this site, so it does not work on a local or password-protected site. Otherwise try again in a few minutes."
+msgstr ""
+
+#: includes/admin/class-admin.php:376
+msgid "This license key is not valid. Copy it again from your isuDev account."
+msgstr ""
+
+#: includes/admin/class-admin.php:389
 msgid "This template needs a Pro license."
 msgstr ""
 
-#: includes/admin/class-admin.php:239
+#: includes/admin/class-admin.php:393
 msgid "Default template updated."
 msgstr ""
 
-#: includes/admin/class-admin.php:255
-#: includes/admin/class-admin.php:334
-msgid "You are not allowed to do this."
+#: includes/admin/class-admin.php:431
+msgid "Hidden: visitors no longer see it."
 msgstr ""
 
-#: includes/admin/class-admin.php:264
-msgid "Reviews hidden."
+#: includes/admin/class-admin.php:432
+msgid "Visible on the site again."
 msgstr ""
 
-#: includes/admin/class-admin.php:264
-msgid "Reviews visible again."
+#: includes/admin/class-admin.php:433
+msgid "Pinned: shown first on the site."
 msgstr ""
 
-#. translators: 1: fetched reviews, 2: new reviews.
-#: includes/admin/class-admin.php:323
+#: includes/admin/class-admin.php:434
+msgid "Unpinned."
+msgstr ""
+
+#: includes/admin/class-admin.php:518
+msgid "Everything is up to date, no new reviews."
+msgstr ""
+
+#. translators: %d: number of new reviews.
+#: includes/admin/class-admin.php:522
 #, php-format
-msgid "Sync done: %1$d fetched, %2$d new."
+msgid "Added %d new review."
+msgid_plural "Added %d new reviews."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-admin.php:532
+msgid "You are not allowed to do this."
 msgstr ""
 
 #: includes/admin/class-reviews-list-table.php:64
@@ -118,7 +157,7 @@ msgid "Author"
 msgstr ""
 
 #: includes/admin/class-reviews-list-table.php:65
-#: includes/admin/views/sources.php:32
+#: src/blocks/reviews/edit.js:222
 msgid "Rating"
 msgstr ""
 
@@ -127,7 +166,6 @@ msgid "Review"
 msgstr ""
 
 #: includes/admin/class-reviews-list-table.php:67
-#: includes/admin/views/sources.php:31
 msgid "Source"
 msgstr ""
 
@@ -136,344 +174,476 @@ msgid "Date"
 msgstr ""
 
 #: includes/admin/class-reviews-list-table.php:79
-#: includes/admin/class-reviews-list-table.php:174
+#: includes/admin/class-reviews-list-table.php:240
 msgid "Hide"
 msgstr ""
 
 #: includes/admin/class-reviews-list-table.php:80
-#: includes/admin/class-reviews-list-table.php:174
+#: includes/admin/class-reviews-list-table.php:240
 msgid "Show"
 msgstr ""
 
-#: includes/admin/class-reviews-list-table.php:129
-msgid "Filter by source"
+#: includes/admin/class-reviews-list-table.php:81
+#: includes/admin/class-reviews-list-table.php:241
+msgid "Pin"
 msgstr ""
 
-#: includes/admin/class-reviews-list-table.php:131
-msgid "All sources"
+#: includes/admin/class-reviews-list-table.php:82
+#: includes/admin/class-reviews-list-table.php:241
+msgid "Unpin"
 msgstr ""
 
-#: includes/admin/class-reviews-list-table.php:136
-msgid "Filter"
+#: includes/admin/class-reviews-list-table.php:93
+msgid "All"
 msgstr ""
 
-#: includes/admin/class-reviews-list-table.php:177
-msgid "View original"
+#: includes/admin/class-reviews-list-table.php:94
+msgctxt "filter"
+msgid "Visible"
 msgstr ""
 
-#: includes/admin/class-reviews-list-table.php:184
+#: includes/admin/class-reviews-list-table.php:95
+msgctxt "filter"
+msgid "Pinned"
+msgstr ""
+
+#: includes/admin/class-reviews-list-table.php:96
+msgctxt "filter"
 msgid "Hidden"
 msgstr ""
 
-#: includes/admin/class-reviews-list-table.php:207
+#: includes/admin/class-reviews-list-table.php:189
+msgid "Filter by rating"
+msgstr ""
+
+#: includes/admin/class-reviews-list-table.php:191
+#: src/blocks/reviews/edit.js:227
+msgid "All ratings"
+msgstr ""
+
+#: includes/admin/class-reviews-list-table.php:197
+msgid "Filter by source"
+msgstr ""
+
+#: includes/admin/class-reviews-list-table.php:199
+msgid "All sources"
+msgstr ""
+
+#: includes/admin/class-reviews-list-table.php:205
+msgid "Filter"
+msgstr ""
+
+#: includes/admin/class-reviews-list-table.php:244
+msgid "View original"
+msgstr ""
+
+#: includes/admin/class-reviews-list-table.php:251
+msgid "Pinned"
+msgstr ""
+
+#: includes/admin/class-reviews-list-table.php:252
+msgid "Hidden"
+msgstr ""
+
+#: includes/admin/class-reviews-list-table.php:288
 msgid "(rating only)"
 msgstr ""
 
-#. translators: %s: link to the Sources screen.
-#: includes/admin/class-reviews-list-table.php:235
-#, php-format
-msgid "No reviews yet. %s"
+#: includes/admin/class-reviews-list-table.php:314
+msgid "No reviews match these filters."
 msgstr ""
 
-#: includes/admin/class-reviews-list-table.php:236
-#: includes/admin/views/sources.php:126
-msgid "Add a source"
+#: includes/admin/views/reviews.php:27
+msgid "No reviews yet"
 msgstr ""
 
-#: includes/admin/views/reviews.php:16
+#: includes/admin/views/reviews.php:28
+msgid "Connect your business and its Google reviews appear here. You then choose which ones to show on the site."
+msgstr ""
+
+#: includes/admin/views/reviews.php:29
+#: src/blocks/reviews/edit.js:348
 msgid "Manage sources"
 msgstr ""
 
-#: includes/admin/views/settings.php:16
-#: includes/admin/views/settings.php:29
-msgid "Free version"
+#: includes/admin/views/reviews.php:29
+msgid "Connect Google reviews"
 msgstr ""
 
-#: includes/admin/views/settings.php:17
-msgid "Active"
+#: includes/admin/views/reviews.php:35
+msgid "Show them on your site"
 msgstr ""
 
-#: includes/admin/views/settings.php:18
-msgid "Expired"
+#: includes/admin/views/reviews.php:36
+msgid "Edit any page and add the “Reviews” block, or start with a ready draft page."
 msgstr ""
 
-#: includes/admin/views/settings.php:19
-msgid "Invalid key"
+#: includes/admin/views/reviews.php:41
+msgid "Create a page with reviews"
 msgstr ""
 
-#: includes/admin/views/settings.php:20
-msgid "Could not verify"
+#: includes/admin/views/reviews.php:49
+msgid "Search reviews"
 msgstr ""
 
 #: includes/admin/views/settings.php:21
-msgid "Site limit reached: free a site in your isuDev account"
-msgstr ""
-
-#: includes/admin/views/settings.php:25
 msgid "Reviews settings"
 msgstr ""
 
 #: includes/admin/views/settings.php:29
-msgid "Pro license"
+msgid "License"
+msgstr ""
+
+#: includes/admin/views/settings.php:33
+msgid "Pro is active"
+msgstr ""
+
+#: includes/admin/views/settings.php:35
+msgid "Pro is not active"
+msgstr ""
+
+#: includes/admin/views/settings.php:37
+msgid "Free version"
 msgstr ""
 
 #. translators: %s: date.
-#: includes/admin/views/settings.php:36
+#: includes/admin/views/settings.php:48
 #, php-format
-msgid "Renews or expires on %s."
+msgid "Paid until %s."
 msgstr ""
 
-#: includes/admin/views/settings.php:40
-msgid "Pro adds Facebook reviews, full review history, automatic sync, multiple sources and premium templates."
-msgstr ""
-
-#: includes/admin/views/settings.php:45
+#: includes/admin/views/settings.php:52
 msgid "Manage your license, sites and billing"
 msgstr ""
 
 #: includes/admin/views/settings.php:59
+msgid "Check again"
+msgstr ""
+
+#: includes/admin/views/settings.php:61
+msgid "Open your isuDev account"
+msgstr ""
+
+#: includes/admin/views/settings.php:66
+msgid "Pro updates reviews by itself every day and adds the full history, more businesses and the Pro template."
+msgstr ""
+
+#: includes/admin/views/settings.php:74
 msgid "License key"
 msgstr ""
 
-#: includes/admin/views/settings.php:59
-msgid "From your isuDev account. Leave empty for the free version."
-msgstr ""
-
-#: includes/admin/views/settings.php:60
-msgid "Google API key"
-msgstr ""
-
-#: includes/admin/views/settings.php:60
-msgid "Only for the \"Google Places API\" provider. Restrict the key to the Places API (New)."
-msgstr ""
-
-#: includes/admin/views/settings.php:69
+#: includes/admin/views/settings.php:76
+#: includes/admin/views/settings.php:91
 msgid "Saved. Type to replace."
 msgstr ""
 
-#: includes/admin/views/settings.php:71
+#: includes/admin/views/settings.php:78
+#: includes/admin/views/settings.php:93
 msgid "Remove"
 msgstr ""
 
-#: includes/admin/views/settings.php:78
+#: includes/admin/views/settings.php:80
+msgid "You get it by e-mail after buying Pro. It is also in your isuDev account."
+msgstr ""
+
+#: includes/admin/views/settings.php:86
+msgid "Advanced"
+msgstr ""
+
+#: includes/admin/views/settings.php:89
+msgid "Google API key"
+msgstr ""
+
+#: includes/admin/views/settings.php:95
+msgid "Only for the \"Google Places API\" provider. Restrict the key to the Places API (New)."
+msgstr ""
+
+#: includes/admin/views/settings.php:99
 msgid "Review language"
 msgstr ""
 
-#: includes/admin/views/settings.php:81
+#: includes/admin/views/settings.php:102
 msgid "Two-letter code, e.g. pl. Used when the source supports translations."
 msgstr ""
 
-#: includes/admin/views/settings.php:85
+#: includes/admin/views/settings.php:106
 msgid "Cloud API URL"
 msgstr ""
 
-#: includes/admin/views/settings.php:88
-msgid "Advanced. Change only for development."
+#: includes/admin/views/settings.php:109
+msgid "Change only for development."
 msgstr ""
 
-#: includes/admin/views/sources.php:19
-msgid "Manual only"
+#: includes/admin/views/sources.php:23
+msgid "Once a day"
 msgstr ""
 
-#: includes/admin/views/sources.php:20
-msgid "Daily"
-msgstr ""
-
-#: includes/admin/views/sources.php:21
-msgid "Weekly"
+#: includes/admin/views/sources.php:24
+msgid "Once a week"
 msgstr ""
 
 #: includes/admin/views/sources.php:25
+msgid "Only when I click “Update now”"
+msgstr ""
+
+#: includes/admin/views/sources.php:29
 msgid "Review sources"
 msgstr ""
 
-#: includes/admin/views/sources.php:33
-msgid "Stored"
-msgstr ""
-
-#: includes/admin/views/sources.php:34
-msgid "Provider"
-msgstr ""
-
-#: includes/admin/views/sources.php:35
-#: includes/admin/views/sources.php:179
-msgid "Auto-sync"
-msgstr ""
-
-#: includes/admin/views/sources.php:36
-msgid "Last sync"
-msgstr ""
-
-#: includes/admin/views/sources.php:37
-msgid "Actions"
-msgstr ""
-
-#: includes/admin/views/sources.php:47
-msgid "Open profile"
-msgstr ""
-
-#: includes/admin/views/sources.php:77
-msgid "Error"
-msgstr ""
-
-#. translators: %s: human time difference.
-#. translators: %s: human time difference, e.g. "3 months".
-#: includes/admin/views/sources.php:82
-#: includes/class-renderer.php:246
-#, php-format
-msgid "%s ago"
-msgstr ""
-
-#: includes/admin/views/sources.php:85
-msgid "Never"
-msgstr ""
-
-#: includes/admin/views/sources.php:93
-msgid "Sync now"
-msgstr ""
-
-#: includes/admin/views/sources.php:95
-msgid "Delete this source and all its reviews?"
-msgstr ""
-
-#: includes/admin/views/sources.php:99
-msgid "Delete"
-msgstr ""
-
-#: includes/admin/views/sources.php:110
-msgid "The free version imports the 8 newest reviews on demand. Pro keeps them in sync automatically, with full history, Facebook and more sources."
-msgstr ""
-
-#: includes/admin/views/sources.php:116
-msgid "Try it with demo data"
-msgstr ""
-
-#: includes/admin/views/sources.php:117
-msgid "Imports 30 sample reviews of a fictional coffee roaster. No API or license needed, so it also works on local sites. Delete the demo source when you are done."
-msgstr ""
-
-#: includes/admin/views/sources.php:121
-msgid "Import demo reviews"
-msgstr ""
-
-#: includes/admin/views/sources.php:132
-msgid "Platform"
-msgstr ""
-
-#: includes/admin/views/sources.php:147
-msgid "Place ID / Page ID"
-msgstr ""
-
-#. translators: %s: link to Google's Place ID finder.
-#: includes/admin/views/sources.php:154
-#, php-format
-msgid "Google: find the Place ID with the %s. Facebook: the numeric page ID."
-msgstr ""
-
-#: includes/admin/views/sources.php:155
-msgid "Place ID Finder"
-msgstr ""
-
-#: includes/admin/views/sources.php:162
-msgid "Name (optional)"
-msgstr ""
-
-#: includes/admin/views/sources.php:166
-msgid "How to fetch"
-msgstr ""
-
-#: includes/admin/views/sources.php:188
-msgid "Automatic syncing of new reviews is part of Pro."
-msgstr ""
-
-#: includes/admin/views/sources.php:193
-msgid "Add and fetch reviews"
-msgstr ""
-
-#: includes/admin/views/templates.php:25
-msgid "Fast, friendly and fair. They fixed my laptop the same day and explained exactly what was wrong. Highly recommended!"
-msgstr ""
-
-#: includes/admin/views/templates.php:36
-msgid "Great service and good prices. My PC runs like new after the upgrade."
-msgstr ""
-
-#: includes/admin/views/templates.php:37
-msgid "Thank you, Marek!"
-msgstr ""
-
-#: includes/admin/views/templates.php:47
-msgid "Professional data recovery. A bit pricey, but they saved all my photos."
-msgstr ""
-
-#: includes/admin/views/templates.php:60
-msgid "The default template is used by every Reviews block set to \"Site default\". Each block can still pick its own."
-msgstr ""
-
-#: includes/admin/views/templates.php:95
-msgid "Default"
-msgstr ""
-
-#: includes/admin/views/templates.php:97
-msgid "Unlock with Pro"
-msgstr ""
-
-#: includes/admin/views/templates.php:103
-msgid "Set as default"
-msgstr ""
-
-#: includes/class-renderer.php:100
-msgid "carousel"
-msgstr ""
-
-#: includes/class-renderer.php:101
-msgid "Customer reviews"
-msgstr ""
-
-#: includes/class-renderer.php:103
-msgid "Previous reviews"
-msgstr ""
-
-#: includes/class-renderer.php:104
-msgid "Next reviews"
-msgstr ""
-
 #. translators: %s: number of reviews.
-#: includes/class-renderer.php:178
+#: includes/admin/views/sources.php:54
+#: includes/class-renderer.php:187
 #, php-format
 msgid "Based on %s review"
 msgid_plural "Based on %s reviews"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-renderer.php:196
+#. translators: %s: number of reviews.
+#: includes/admin/views/sources.php:60
+#, php-format
+msgid "Reviews on this site: %s"
+msgstr ""
+
+#. translators: %s: human time difference.
+#: includes/admin/views/sources.php:65
+#, php-format
+msgid "Updated %s ago"
+msgstr ""
+
+#: includes/admin/views/sources.php:73
+msgid "Automatic updates: off"
+msgstr ""
+
+#. translators: %s: how often, e.g. "once a day".
+#: includes/admin/views/sources.php:76
+#, php-format
+msgid "Automatic updates: %s"
+msgstr ""
+
+#: includes/admin/views/sources.php:83
+msgid "The last update failed."
+msgstr ""
+
+#: includes/admin/views/sources.php:86
+msgid "Sample reviews. Visitors stop seeing them as soon as you connect your own business, unless a block has them chosen."
+msgstr ""
+
+#: includes/admin/views/sources.php:96
+#: includes/admin/views/sources.php:161
+msgid "Fetching reviews…"
+msgstr ""
+
+#: includes/admin/views/sources.php:96
+msgid "Update now"
+msgstr ""
+
+#: includes/admin/views/sources.php:99
+msgid "Delete this source and all its reviews?"
+msgstr ""
+
+#: includes/admin/views/sources.php:103
+msgid "Delete"
+msgstr ""
+
+#: includes/admin/views/sources.php:109
+msgid "Options"
+msgstr ""
+
+#: includes/admin/views/sources.php:115
+msgid "Name"
+msgstr ""
+
+#: includes/admin/views/sources.php:120
+msgid "Automatic updates"
+msgstr ""
+
+#: includes/admin/views/sources.php:128
+msgid "Save"
+msgstr ""
+
+#: includes/admin/views/sources.php:137
+msgid "Connect another business"
+msgstr ""
+
+#: includes/admin/views/sources.php:137
+msgid "Connect your business"
+msgstr ""
+
+#: includes/admin/views/sources.php:142
+msgid "Google Maps link to your business"
+msgstr ""
+
+#: includes/admin/views/sources.php:146
+msgid "Find your business in Google Maps, click Share, then Copy link, and paste it here."
+msgstr ""
+
+#: includes/admin/views/sources.php:147
+msgid "Open Google Maps"
+msgstr ""
+
+#: includes/admin/views/sources.php:150
+msgid "More options"
+msgstr ""
+
+#: includes/admin/views/sources.php:152
+msgid "How to fetch"
+msgstr ""
+
+#: includes/admin/views/sources.php:161
+msgid "Fetch reviews"
+msgstr ""
+
+#: includes/admin/views/sources.php:168
+msgid "The free version fetches the 8 newest reviews when you click. Pro updates them every day by itself, with the full history and more businesses."
+msgstr ""
+
+#: includes/admin/views/sources.php:178
+msgid "Just looking, or working on a local site?"
+msgstr ""
+
+#: includes/admin/views/sources.php:179
+msgid "Try it with 30 sample reviews"
+msgstr ""
+
+#: includes/admin/views/templates.php:26
+msgid "Fast, friendly and fair. They fixed my laptop the same day and explained exactly what was wrong. Highly recommended!"
+msgstr ""
+
+#: includes/admin/views/templates.php:37
+msgid "Great service and good prices. My PC runs like new after the upgrade."
+msgstr ""
+
+#: includes/admin/views/templates.php:38
+msgid "Thank you, Marek!"
+msgstr ""
+
+#: includes/admin/views/templates.php:48
+msgid "Professional data recovery. A bit pricey, but they saved all my photos."
+msgstr ""
+
+#: includes/admin/views/templates.php:61
+msgid "The default template is used by every Reviews block set to \"Site default\". Each block can still pick its own."
+msgstr ""
+
+#: includes/admin/views/templates.php:96
+msgid "Default"
+msgstr ""
+
+#: includes/admin/views/templates.php:98
+msgid "Unlock with Pro"
+msgstr ""
+
+#: includes/admin/views/templates.php:104
+msgid "Set as default"
+msgstr ""
+
+#: includes/class-api-errors.php:39
+msgid "isuDev Cloud cannot reach this site. It has to be public: not a local site, no password and no maintenance mode. On a local site use the sample reviews."
+msgstr ""
+
+#: includes/class-api-errors.php:41
+msgid "This site is blocked in isuDev Cloud. Contact isuDev support."
+msgstr ""
+
+#: includes/class-api-errors.php:44
+msgid "The daily import limit is used up. Reviews on your site stay as they are; try again tomorrow."
+msgstr ""
+
+#: includes/class-api-errors.php:45
+msgid "The free imports are used up (4 in 30 days). Reviews on your site stay as they are. Try again later, or get Pro for automatic updates."
+msgstr ""
+
+#: includes/class-api-errors.php:47
+msgid "This needs an active Pro license."
+msgstr ""
+
+#: includes/class-api-errors.php:49
+msgid "isuDev Cloud does not support this kind of source yet."
+msgstr ""
+
+#: includes/class-api-errors.php:51
+msgid "No reviews came back for this business. Check that the link opens the right business, or try again in a few minutes."
+msgstr ""
+
+#: includes/class-api-errors.php:55
+msgid "Could not connect. Reviews on your site stay as they are; try again in a few minutes."
+msgstr ""
+
+#: includes/class-place-id.php:45
+msgid "This is not a link to a business. Open your business in Google Maps, choose Share, copy the link and paste it here."
+msgstr ""
+
+#: includes/class-place-id.php:58
+msgid "This is not a Google Maps link. Open your business in Google Maps, choose Share, copy the link and paste it here."
+msgstr ""
+
+#: includes/class-place-id.php:75
+msgid "The short link could not be opened. Open it in your browser and paste the full address from the address bar."
+msgstr ""
+
+#: includes/class-place-id.php:86
+msgid "This link does not point to one business. In Google Maps click your business, so its panel with reviews opens, then choose Share and copy the link."
+msgstr ""
+
+#: includes/class-renderer.php:112
+msgid "carousel"
+msgstr ""
+
+#: includes/class-renderer.php:113
+msgid "Customer reviews"
+msgstr ""
+
+#: includes/class-renderer.php:115
+msgid "Previous reviews"
+msgstr ""
+
+#: includes/class-renderer.php:116
+msgid "Next reviews"
+msgstr ""
+
+#: includes/class-renderer.php:203
+msgid "Write a review"
+msgstr ""
+
+#: includes/class-renderer.php:225
 msgid "Recommends"
 msgstr ""
 
-#: includes/class-renderer.php:196
+#: includes/class-renderer.php:225
 msgid "Doesn't recommend"
 msgstr ""
 
 #. translators: %s: rating, e.g. 4.5.
-#: includes/class-renderer.php:205
+#: includes/class-renderer.php:234
 #, php-format
 msgid "Rated %s out of 5"
 msgstr ""
 
-#: includes/class-renderer.php:267
+#. translators: %s: human time difference, e.g. "3 months".
+#: includes/class-renderer.php:279
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: includes/class-renderer.php:301
 msgid "Show less"
 msgstr ""
 
-#: includes/class-renderer.php:268
+#: includes/class-renderer.php:302
 msgid "Read more"
 msgstr ""
 
-#: includes/class-renderer.php:284
+#: includes/class-renderer.php:318
 msgid "Response from the owner"
 msgstr ""
 
-#: includes/class-source-repository.php:73
+#: includes/class-source-repository.php:62
 msgid "This source already exists."
+msgstr ""
+
+#: includes/class-source-repository.php:80
+msgid "The source could not be saved."
 msgstr ""
 
 #: includes/class-sync-service.php:46
@@ -509,7 +679,7 @@ msgstr ""
 msgid "isuDev Cloud: quick import, up to %d reviews"
 msgstr ""
 
-#: includes/providers/class-cloud-provider.php:54
+#: includes/providers/class-cloud-provider.php:55
 msgid "Facebook reviews need a Pro license."
 msgstr ""
 
@@ -533,79 +703,103 @@ msgstr ""
 msgid "Google Places API error."
 msgstr ""
 
-#: src/blocks/reviews/edit.js:55
+#: src/blocks/reviews/edit.js:57
 msgid "Site default"
 msgstr ""
 
-#: src/blocks/reviews/edit.js:56
+#: src/blocks/reviews/edit.js:58
 msgid "Follows Reviews › Templates."
 msgstr ""
 
-#: src/blocks/reviews/edit.js:79
+#: src/blocks/reviews/edit.js:81
 msgid "Pro"
 msgstr ""
 
-#: src/blocks/reviews/edit.js:123
-msgid "Add a review source first."
+#: src/blocks/reviews/edit.js:131
+msgid "Connect your Google reviews first."
 msgstr ""
 
-#. translators: %d: number of stored reviews.
-#: src/blocks/reviews/edit.js:136
-#, js-format
-msgid "%d stored reviews"
-msgstr ""
-
-#: src/blocks/reviews/edit.js:148
-msgid "None selected shows all sources."
-msgstr ""
-
-#: src/blocks/reviews/edit.js:155
-msgid "Template"
-msgstr ""
-
-#: src/blocks/reviews/edit.js:162
-#: src/blocks/reviews/edit.js:164
+#: src/blocks/reviews/edit.js:139
+#: src/blocks/reviews/edit.js:141
 msgid "Layout"
 msgstr ""
 
-#: src/blocks/reviews/edit.js:173
+#: src/blocks/reviews/edit.js:151
 msgid "Grid"
 msgstr ""
 
-#: src/blocks/reviews/edit.js:177
+#: src/blocks/reviews/edit.js:155
 msgid "Carousel"
 msgstr ""
 
-#: src/blocks/reviews/edit.js:181
+#: src/blocks/reviews/edit.js:159
+msgid "Rating only"
+msgstr ""
+
+#: src/blocks/reviews/edit.js:165
 msgid "Columns"
 msgstr ""
 
-#: src/blocks/reviews/edit.js:192
+#: src/blocks/reviews/edit.js:166
+msgid "Fewer on narrow screens."
+msgstr ""
+
+#: src/blocks/reviews/edit.js:180
 msgid "Show rating summary"
 msgstr ""
 
-#: src/blocks/reviews/edit.js:200
-msgid "Filters"
+#: src/blocks/reviews/edit.js:193
+msgid "Show the “Write a review” button"
 msgstr ""
 
-#: src/blocks/reviews/edit.js:202
-msgid "Number of reviews"
+#: src/blocks/reviews/edit.js:197
+msgid "Opens the review form of your business on Google. Not shown for sample reviews."
+msgstr ""
+
+#: src/blocks/reviews/edit.js:209
+msgid "Which reviews"
 msgstr ""
 
 #: src/blocks/reviews/edit.js:211
-msgid "Minimum rating"
+msgid "Number of reviews"
 msgstr ""
 
-#: src/blocks/reviews/edit.js:222
-msgid "Visible lines before \"Read more\""
+#. translators: %d: number of stars.
+#: src/blocks/reviews/edit.js:233
+#, js-format
+msgid "%d stars and more"
 msgstr ""
 
-#: src/blocks/reviews/edit.js:236
+#: src/blocks/reviews/edit.js:239
+msgid "Only 5 stars"
+msgstr ""
+
+#: src/blocks/reviews/edit.js:249
 msgid "Only reviews with text"
 msgstr ""
 
-#: src/blocks/reviews/edit.js:258
-msgid "No reviews match these settings yet. Add a source and sync it under Reviews › Sources."
+#: src/blocks/reviews/edit.js:277
+msgid "None selected shows all sources."
+msgstr ""
+
+#: src/blocks/reviews/edit.js:286
+msgid "Card"
+msgstr ""
+
+#: src/blocks/reviews/edit.js:297
+msgid "Visible lines before \"Read more\""
+msgstr ""
+
+#: src/blocks/reviews/edit.js:311
+msgid "Show reviewer photos"
+msgstr ""
+
+#: src/blocks/reviews/edit.js:312
+msgid "Photos load from Google servers. When off, visitors see initials and nothing is requested from Google."
+msgstr ""
+
+#: src/blocks/reviews/edit.js:338
+msgid "There are no reviews to show with these settings."
 msgstr ""
 
 #: src/blocks/reviews/block.json
@@ -615,7 +809,7 @@ msgstr ""
 
 #: src/blocks/reviews/block.json
 msgctxt "block description"
-msgid "Google and Facebook reviews stored on this site, as a grid or carousel."
+msgid "Google reviews stored on this site, as a grid, a carousel or just the rating."
 msgstr ""
 
 #: src/blocks/reviews/block.json
@@ -626,11 +820,6 @@ msgstr ""
 #: src/blocks/reviews/block.json
 msgctxt "block keyword"
 msgid "google"
-msgstr ""
-
-#: src/blocks/reviews/block.json
-msgctxt "block keyword"
-msgid "facebook"
 msgstr ""
 
 #: src/blocks/reviews/block.json

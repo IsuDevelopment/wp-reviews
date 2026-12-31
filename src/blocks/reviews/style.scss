@@ -83,6 +83,12 @@
 
 .isurev__controls {
 	display: flex;
+
+	// Everything fits: nothing to scroll to.
+	&[hidden] {
+		display: none;
+	}
+
 	justify-content: flex-end;
 	gap: 0.5rem;
 }
@@ -130,9 +136,16 @@
 	font-size: 0.875em;
 }
 
+.isurev__summary .isurev__write {
+	font-size: 0.875em;
+}
+
 // Stars: one glyph run, filled by a gradient at --isurev-rating / 5.
 .isurev-stars {
 	display: inline-block;
+	// Never stretch: in a flex column the gradient would cover the whole
+	// card and 3 stars would look like 5.
+	width: max-content;
 	// Fallbacks: stars also render outside .isurev (admin list table).
 	--isurev-fill: calc(var(--isurev-rating, 5) / 5 * 100%);
 	--isurev-on: var(--isurev-star, #fbbc04);

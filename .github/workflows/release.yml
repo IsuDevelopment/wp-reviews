@@ -33,6 +33,8 @@ jobs:
           grep -q "^Stable tag: $VERSION$" readme.txt
           grep -q "^= $VERSION =$" readme.txt
           test "$(jq -r .version package.json)" = "$VERSION"
+          # WordPress puts this one on the block CSS URL; a stale value leaves browsers with the old styles.
+          test "$(jq -r .version src/blocks/reviews/block.json)" = "$VERSION"
 
       - name: Assert pushed tag matches version
         if: github.ref_type == 'tag'

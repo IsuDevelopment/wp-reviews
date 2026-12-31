@@ -21,19 +21,21 @@ final class Renderer {
 	 * Normalized block attributes.
 	 *
 	 * @param array<string, mixed> $attributes Raw attributes.
-	 * @return array{source_ids: int[], template: string, layout: string, columns: int, limit: int, min_rating: int, text_lines: int, show_summary: bool, with_text: bool}
+	 * @return array{source_ids: int[], template: string, layout: string, columns: int, limit: int, min_rating: int, text_lines: int, show_summary: bool, with_text: bool, show_photos: bool, show_review_link: bool}
 	 */
 	public static function normalize( array $attributes ): array {
 		return array(
-			'source_ids'   => \array_values( \array_filter( \array_map( 'absint', (array) ( $attributes['sourceIds'] ?? array() ) ) ) ),
-			'template'     => \sanitize_key( (string) ( $attributes['template'] ?? '' ) ),
-			'layout'       => 'slider' === ( $attributes['layout'] ?? '' ) ? 'slider' : 'grid',
-			'columns'      => \max( 1, \min( 6, (int) ( $attributes['columns'] ?? 3 ) ) ),
-			'limit'        => \max( 1, \min( 100, (int) ( $attributes['limit'] ?? 9 ) ) ),
-			'min_rating'   => \max( 0, \min( 5, (int) ( $attributes['minRating'] ?? 0 ) ) ),
-			'text_lines'   => \max( 2, \min( 20, (int) ( $attributes['textLines'] ?? 5 ) ) ),
-			'show_summary' => (bool) ( $attributes['showSummary'] ?? true ),
-			'with_text'    => (bool) ( $attributes['withText'] ?? true ),
+			'source_ids'       => \array_values( \array_filter( \array_map( 'absint', (array) ( $attributes['sourceIds'] ?? array() ) ) ) ),
+			'template'         => \sanitize_key( (string) ( $attributes['template'] ?? '' ) ),
+			'layout'           => \in_array( $attributes['layout'] ?? '', array( 'slider', 'badge' ), true ) ? $attributes['layout'] : 'grid',
+			'columns'          => \max( 1, \min( 6, (int) ( $attributes['columns'] ?? 3 ) ) ),
+			'limit'            => \max( 1, \min( 100, (int) ( $attributes['limit'] ?? 9 ) ) ),
+			'min_rating'       => \max( 0, \min( 5, (int) ( $attributes['minRating'] ?? 0 ) ) ),
+			'text_lines'       => \max( 2, \min( 20, (int) ( $attributes['textLines'] ?? 5 ) ) ),
+			'show_summary'     => (bool) ( $attributes['showSummary'] ?? true ),
+			'with_text'        => (bool) ( $attributes['withText'] ?? true ),
+			'show_photos'      => (bool) ( $attributes['showPhotos'] ?? true ),
+			'show_review_link' => (bool) ( $attributes['showReviewLink'] ?? false ),
 		);
 	}
 
@@ -52,10 +54,12 @@ final class Renderer {
 			? Templates::all()[ $args['template'] ]
 			: Templates::resolve( $args['template'] );
 
-		if ( null === $reviews ) {
+		$is_badge = 'badge' === $args['layout'];
+		$sources  = null === $reviews ? ( new Source_Repository() )->for_display( $args['source_ids'] ) : array();
+		if ( null === $reviews && $sources && ! $is_badge ) {
 			$reviews = ( new Review_Repository() )->query(
 				array(
-					'source_ids' => $args['source_ids'],
+					'source_ids' => \array_map( static fn( array $source ): int => (int) $source['id'], $sources ),
 					'limit'      => $args['limit'],
 					'min_rating' => $args['min_rating'],
 					'with_text'  => $args['with_text'],
@@ -63,19 +67,27 @@ final class Renderer {
 			);
 		}
 
-		if ( ! $reviews ) {
+		$header = $is_badge || $args['show_summary'] || $args['show_review_link']
+			? self::summary( $summary ?? self::summary_data( $sources ), $is_badge || $args['show_summary'], $args['show_review_link'] ? self::review_link( $sources ) : '' )
+			: '';
+
+		if ( $is_badge ? '' === $header : ! $reviews ) {
 			return '';
 		}
+		$reviews = $is_badge ? array() : $reviews;
 
 		\wp_enqueue_style( Templates::style_handle( $template['slug'] ) );
 
 		$cards = array();
 		foreach ( $reviews as $review ) {
+			if ( ! $args['show_photos'] ) {
+				$review['author_avatar'] = '';
+			}
 			$cards[] = self::card( $template, $review, $args );
 		}
 
 		$is_slider = 'slider' === $args['layout'];
-		$classes   = \sprintf( 'isurev isurev--tpl-%s isurev--%s', \sanitize_html_class( $template['slug'] ), $is_slider ? 'slider' : 'grid' );
+		$classes   = \sprintf( 'isurev isurev--tpl-%s isurev--%s', \sanitize_html_class( $template['slug'] ), $args['layout'] );
 		$style     = \sprintf( '--isurev-columns:%d;--isurev-lines:%d', $args['columns'], $args['text_lines'] );
 
 		if ( '' === $wrapper ) {
@@ -88,7 +100,7 @@ final class Renderer {
 				: $wrapper . ' style="' . \esc_attr( $style ) . '"';
 		}
 
-		$list = '<ul class="isurev__list" role="list"><li class="isurev__item">' . \implode( '</li><li class="isurev__item">', $cards ) . '</li></ul>';
+		$list = $is_badge ? '' : '<ul class="isurev__list" role="list"><li class="isurev__item">' . \implode( '</li><li class="isurev__item">', $cards ) . '</li></ul>';
 
 		if ( $is_slider ) {
 			$list = \sprintf(
@@ -104,8 +116,6 @@ final class Renderer {
 				\esc_attr__( 'Next reviews', 'isudev-reviews' )
 			);
 		}
-
-		$header = $args['show_summary'] ? self::summary( $summary ?? self::summary_data( $args['source_ids'] ) ) : '';
 
 		// Every part is escaped where it is built.
 		return '<section ' . $wrapper . '>' . $header . $list . '</section>';
@@ -131,18 +141,15 @@ final class Renderer {
 	/**
 	 * Average rating and count across sources, weighted by each source's total.
 	 *
-	 * @param int[] $source_ids Empty = all.
+	 * @param array<int, array<string, mixed>> $sources Source rows.
 	 * @return array{rating: float, count: int, platforms: string[]}
 	 */
-	public static function summary_data( array $source_ids ): array {
+	public static function summary_data( array $sources ): array {
 		$sum       = 0.0;
 		$count     = 0;
 		$platforms = array();
 
-		foreach ( ( new Source_Repository() )->all() as $source ) {
-			if ( $source_ids && ! \in_array( (int) $source['id'], $source_ids, true ) ) {
-				continue;
-			}
+		foreach ( $sources as $source ) {
 			$platforms[] = (string) $source['platform'];
 			if ( $source['rating_avg'] && $source['rating_count'] ) {
 				$sum   += (float) $source['rating_avg'] * (int) $source['rating_count'];
@@ -160,23 +167,45 @@ final class Renderer {
 	/**
 	 * Summary header: platforms, average, stars, total.
 	 *
-	 * @param array<string, mixed> $data From summary_data().
+	 * @param array<string, mixed> $data        From summary_data().
+	 * @param bool                 $show_rating Show the rating itself.
+	 * @param string               $link        Escaped "Write a review" link or ''.
 	 */
-	private static function summary( array $data ): string {
-		if ( empty( $data['count'] ) ) {
-			return '';
+	private static function summary( array $data, bool $show_rating, string $link = '' ): string {
+		if ( ! $show_rating || empty( $data['count'] ) ) {
+			return '' === $link ? '' : '<header class="isurev__summary">' . $link . '</header>';
 		}
 
 		$icons = \implode( '', \array_map( array( self::class, 'platform_icon' ), (array) $data['platforms'] ) );
 
 		return \sprintf(
-			'<header class="isurev__summary"><span class="isurev__summary-icons">%1$s</span><strong class="isurev__summary-score">%2$s</strong>%3$s<span class="isurev__summary-count">%4$s</span></header>',
+			'<header class="isurev__summary"><span class="isurev__summary-icons">%1$s</span><strong class="isurev__summary-score">%2$s</strong>%3$s<span class="isurev__summary-count">%4$s</span>%5$s</header>',
 			$icons,
 			\esc_html( \number_format_i18n( (float) $data['rating'], 1 ) ),
 			self::stars( (float) $data['rating'] ),
 			/* translators: %s: number of reviews. */
-			\esc_html( \sprintf( \_n( 'Based on %s review', 'Based on %s reviews', (int) $data['count'], 'isudev-reviews' ), \number_format_i18n( (int) $data['count'] ) ) )
+			\esc_html( \sprintf( \_n( 'Based on %s review', 'Based on %s reviews', (int) $data['count'], 'isudev-reviews' ), \number_format_i18n( (int) $data['count'] ) ) ),
+			$link
 		);
+	}
+
+	/**
+	 * "Write a review" for the first Google source; uses the theme's own button style.
+	 *
+	 * @param array<int, array<string, mixed>> $sources Source rows.
+	 */
+	private static function review_link( array $sources ): string {
+		foreach ( $sources as $source ) {
+			if ( 'google' === $source['platform'] && 'demo' !== $source['provider'] ) {
+				return \sprintf(
+					'<a class="isurev__write wp-element-button" href="%1$s" target="_blank" rel="noopener">%2$s</a>',
+					\esc_url( 'https://search.google.com/local/writereview?placeid=' . \rawurlencode( (string) $source['external_id'] ) ),
+					\esc_html__( 'Write a review', 'isudev-reviews' )
+				);
+			}
+		}
+
+		return '';
 	}
 
 	/**
@@ -213,20 +242,24 @@ final class Renderer {
 	 * @param array<string, mixed> $review Review row.
 	 */
 	public static function avatar( array $review ): string {
-		$name = (string) $review['author_name'];
+		$name    = (string) $review['author_name'];
+		$initial = \mb_strtoupper( \mb_substr( $name, 0, 1 ) );
+		$hue     = \absint( \crc32( $name ) ) % 360;
 
 		if ( '' !== (string) $review['author_avatar'] ) {
 			// no-referrer: Google avatar CDN refuses some referrers.
 			return \sprintf(
-				'<img class="isurev-avatar" src="%s" alt="" width="48" height="48" loading="lazy" decoding="async" referrerpolicy="no-referrer">',
-				\esc_url( (string) $review['author_avatar'] )
+				'<img class="isurev-avatar" src="%s" alt="" width="48" height="48" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-isurev-initial="%s" data-isurev-hue="%d">',
+				\esc_url( (string) $review['author_avatar'] ),
+				\esc_attr( $initial ),
+				$hue
 			);
 		}
 
 		return \sprintf(
 			'<span class="isurev-avatar isurev-avatar--initial" aria-hidden="true" style="--isurev-hue:%d">%s</span>',
-			\absint( \crc32( $name ) ) % 360,
-			\esc_html( \mb_strtoupper( \mb_substr( $name, 0, 1 ) ) )
+			$hue,
+			\esc_html( $initial )
 		);
 	}
 
@@ -258,7 +291,8 @@ final class Renderer {
 			return '';
 		}
 
-		$id = 'isurev-text-' . (int) ( $review['id'] ?? \wp_rand() );
+		// Not the review ID: two blocks on a page may show the same review.
+		$id = \wp_unique_id( 'isurev-text-' );
 
 		return \sprintf(
 			'<div class="isurev-text" id="%1$s">%2$s</div><button type="button" class="isurev-more" aria-expanded="false" aria-controls="%1$s" data-label-less="%3$s" hidden>%4$s</button>',

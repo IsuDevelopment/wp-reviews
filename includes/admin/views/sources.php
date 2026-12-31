@@ -4,10 +4,11 @@
  *
  * @package IsuDev\Reviews
  *
- * @var array<int, array<string, mixed>>                      $sources
- * @var array<string, \IsuDev\Reviews\Providers\Provider>     $providers
- * @var \IsuDev\Reviews\Review_Repository                     $reviews
- * @var bool                                                  $is_pro
+ * @var array<int, array<string, mixed>>                  $sources
+ * @var array<string, \IsuDev\Reviews\Providers\Provider> $providers Without the sample reviews.
+ * @var \IsuDev\Reviews\Review_Repository                 $reviews
+ * @var bool                                              $can_add   False on the free version with its one source used.
+ * @var array<string, string>                             $form      Values to restore after a failed attempt.
  */
 
 use IsuDev\Reviews\Plugin;
@@ -15,182 +16,168 @@ use IsuDev\Reviews\Renderer;
 
 defined( 'ABSPATH' ) || exit;
 
+$isurev_post_url  = admin_url( 'admin-post.php' );
+$isurev_auto      = Plugin::license()->has( 'auto_sync' );
+$isurev_has_demo  = in_array( 'demo', array_column( $sources, 'provider' ), true );
 $isurev_intervals = array(
-	'off'    => __( 'Manual only', 'isudev-reviews' ),
-	'daily'  => __( 'Daily', 'isudev-reviews' ),
-	'weekly' => __( 'Weekly', 'isudev-reviews' ),
+	'daily'  => __( 'Once a day', 'isudev-reviews' ),
+	'weekly' => __( 'Once a week', 'isudev-reviews' ),
+	'off'    => __( 'Only when I click “Update now”', 'isudev-reviews' ),
 );
 ?>
 <div class="wrap isurev-admin">
 	<h1><?php esc_html_e( 'Review sources', 'isudev-reviews' ); ?></h1>
 
-	<?php if ( $sources ) : ?>
-		<table class="widefat striped isurev-sources">
-			<thead>
-				<tr>
-					<th><?php esc_html_e( 'Source', 'isudev-reviews' ); ?></th>
-					<th><?php esc_html_e( 'Rating', 'isudev-reviews' ); ?></th>
-					<th><?php esc_html_e( 'Stored', 'isudev-reviews' ); ?></th>
-					<th><?php esc_html_e( 'Provider', 'isudev-reviews' ); ?></th>
-					<th><?php esc_html_e( 'Auto-sync', 'isudev-reviews' ); ?></th>
-					<th><?php esc_html_e( 'Last sync', 'isudev-reviews' ); ?></th>
-					<th><span class="screen-reader-text"><?php esc_html_e( 'Actions', 'isudev-reviews' ); ?></span></th>
-				</tr>
-			</thead>
-			<tbody>
-			<?php foreach ( $sources as $isurev_source ) : ?>
-				<tr>
-					<td>
-						<?php echo Renderer::platform_icon( (string) $isurev_source['platform'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in Renderer. ?>
-						<strong><?php echo esc_html( '' !== (string) $isurev_source['name'] ? (string) $isurev_source['name'] : (string) $isurev_source['external_id'] ); ?></strong>
-						<?php if ( '' !== (string) $isurev_source['url'] ) : ?>
-							<a href="<?php echo esc_url( (string) $isurev_source['url'] ); ?>" target="_blank" rel="noopener" aria-label="<?php esc_attr_e( 'Open profile', 'isudev-reviews' ); ?>">↗</a>
+	<?php foreach ( $sources as $isurev_source ) : ?>
+		<?php
+		$isurev_is_demo = 'demo' === $isurev_source['provider'];
+		$isurev_stored  = $reviews->count(
+			array(
+				'source_ids'     => array( (int) $isurev_source['id'] ),
+				'include_hidden' => true,
+			)
+		);
+		$isurev_name    = '' !== (string) $isurev_source['name'] ? (string) $isurev_source['name'] : (string) $isurev_source['external_id'];
+		?>
+		<div class="isurev-panel isurev-source">
+			<div class="isurev-source__main">
+				<h2>
+					<?php echo Renderer::platform_icon( (string) $isurev_source['platform'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in Renderer. ?>
+					<?php echo esc_html( $isurev_name ); ?>
+				</h2>
+				<?php if ( $isurev_source['rating_avg'] ) : ?>
+					<p class="isurev-source__rating">
+						<strong><?php echo esc_html( number_format_i18n( (float) $isurev_source['rating_avg'], 1 ) ); ?></strong>
+						<?php echo Renderer::stars( (float) $isurev_source['rating_avg'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in Renderer. ?>
+						<?php
+						/* translators: %s: number of reviews. */
+						echo esc_html( sprintf( _n( 'Based on %s review', 'Based on %s reviews', (int) $isurev_source['rating_count'], 'isudev-reviews' ), number_format_i18n( (int) $isurev_source['rating_count'] ) ) );
+						?>
+					</p>
+				<?php endif; ?>
+				<p class="isurev-source__meta">
+					<?php /* translators: %s: number of reviews. */ ?>
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=isudev-reviews&source=' . (int) $isurev_source['id'] ) ); ?>"><?php echo esc_html( sprintf( __( 'Reviews on this site: %s', 'isudev-reviews' ), number_format_i18n( $isurev_stored ) ) ); ?></a>
+					<?php if ( $isurev_source['last_synced_at'] ) : ?>
+						<span>
+						<?php
+						/* translators: %s: human time difference. */
+						echo esc_html( sprintf( __( 'Updated %s ago', 'isudev-reviews' ), human_time_diff( (int) strtotime( $isurev_source['last_synced_at'] . ' UTC' ) ) ) );
+						?>
+						</span>
+					<?php endif; ?>
+					<?php if ( ! $isurev_is_demo && $isurev_auto ) : ?>
+						<span>
+						<?php
+						if ( 'off' === $isurev_source['sync_interval'] ) {
+							esc_html_e( 'Automatic updates: off', 'isudev-reviews' );
+						} else {
+							/* translators: %s: how often, e.g. "once a day". */
+							echo esc_html( sprintf( __( 'Automatic updates: %s', 'isudev-reviews' ), mb_strtolower( $isurev_intervals[ $isurev_source['sync_interval'] ] ?? (string) $isurev_source['sync_interval'] ) ) );
+						}
+						?>
+						</span>
+					<?php endif; ?>
+				</p>
+				<?php if ( 'error' === $isurev_source['last_status'] ) : ?>
+					<p class="isurev-source__error"><strong><?php esc_html_e( 'The last update failed.', 'isudev-reviews' ); ?></strong> <?php echo esc_html( (string) $isurev_source['last_error'] ); ?></p>
+				<?php endif; ?>
+				<?php if ( $isurev_is_demo ) : ?>
+					<p class="description"><?php esc_html_e( 'Sample reviews. Visitors stop seeing them as soon as you connect your own business, unless a block has them chosen.', 'isudev-reviews' ); ?></p>
+				<?php endif; ?>
+			</div>
+
+			<div class="isurev-source__actions">
+				<?php if ( ! $isurev_is_demo ) : ?>
+					<form method="post" action="<?php echo esc_url( $isurev_post_url ); ?>">
+						<?php wp_nonce_field( 'isurev_sync_source' ); ?>
+						<input type="hidden" name="action" value="isurev_sync_source">
+						<input type="hidden" name="source_id" value="<?php echo esc_attr( (string) $isurev_source['id'] ); ?>">
+						<button class="button" data-isurev-busy="<?php esc_attr_e( 'Fetching reviews…', 'isudev-reviews' ); ?>"><?php esc_html_e( 'Update now', 'isudev-reviews' ); ?></button>
+					</form>
+				<?php endif; ?>
+				<form method="post" action="<?php echo esc_url( $isurev_post_url ); ?>" onsubmit="return confirm('<?php echo esc_js( __( 'Delete this source and all its reviews?', 'isudev-reviews' ) ); ?>');">
+					<?php wp_nonce_field( 'isurev_delete_source' ); ?>
+					<input type="hidden" name="action" value="isurev_delete_source">
+					<input type="hidden" name="source_id" value="<?php echo esc_attr( (string) $isurev_source['id'] ); ?>">
+					<button class="button-link button-link-delete"><?php esc_html_e( 'Delete', 'isudev-reviews' ); ?></button>
+				</form>
+			</div>
+
+			<?php if ( ! $isurev_is_demo ) : ?>
+				<details class="isurev-more-options">
+					<summary><?php esc_html_e( 'Options', 'isudev-reviews' ); ?></summary>
+					<form method="post" action="<?php echo esc_url( $isurev_post_url ); ?>">
+						<?php wp_nonce_field( 'isurev_edit_source' ); ?>
+						<input type="hidden" name="action" value="isurev_edit_source">
+						<input type="hidden" name="source_id" value="<?php echo esc_attr( (string) $isurev_source['id'] ); ?>">
+						<p>
+							<label for="isurev-name-<?php echo esc_attr( (string) $isurev_source['id'] ); ?>"><?php esc_html_e( 'Name', 'isudev-reviews' ); ?></label>
+							<input type="text" class="regular-text" id="isurev-name-<?php echo esc_attr( (string) $isurev_source['id'] ); ?>" name="name" value="<?php echo esc_attr( (string) $isurev_source['name'] ); ?>">
+						</p>
+						<?php if ( $isurev_auto ) : ?>
+							<p>
+								<label for="isurev-interval-<?php echo esc_attr( (string) $isurev_source['id'] ); ?>"><?php esc_html_e( 'Automatic updates', 'isudev-reviews' ); ?></label>
+								<select id="isurev-interval-<?php echo esc_attr( (string) $isurev_source['id'] ); ?>" name="sync_interval">
+									<?php foreach ( $isurev_intervals as $isurev_value => $isurev_label ) : ?>
+										<option value="<?php echo esc_attr( $isurev_value ); ?>" <?php selected( $isurev_source['sync_interval'], $isurev_value ); ?>><?php echo esc_html( $isurev_label ); ?></option>
+									<?php endforeach; ?>
+								</select>
+							</p>
 						<?php endif; ?>
-						<br><code><?php echo esc_html( (string) $isurev_source['external_id'] ); ?></code>
-					</td>
-					<td>
-						<?php if ( $isurev_source['rating_avg'] ) : ?>
-							<?php echo Renderer::stars( (float) $isurev_source['rating_avg'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in Renderer. ?>
-							<?php echo esc_html( number_format_i18n( (float) $isurev_source['rating_avg'], 1 ) . ' (' . number_format_i18n( (int) $isurev_source['rating_count'] ) . ')' ); ?>
-						<?php else : ?>
-							—
-						<?php endif; ?>
-					</td>
-					<td>
-					<?php
-					echo esc_html(
-						number_format_i18n(
-							$reviews->count(
-								array(
-									'source_ids'     => array( (int) $isurev_source['id'] ),
-									'include_hidden' => true,
-								)
-							)
-						)
-					);
-					?>
-						</td>
-					<td><?php echo esc_html( isset( $providers[ $isurev_source['provider'] ] ) ? $providers[ $isurev_source['provider'] ]->label() : (string) $isurev_source['provider'] ); ?></td>
-					<td><?php echo esc_html( $isurev_intervals[ $isurev_source['sync_interval'] ] ?? (string) $isurev_source['sync_interval'] ); ?></td>
-					<td>
-						<?php if ( 'error' === $isurev_source['last_status'] ) : ?>
-							<span class="isurev-status isurev-status--error" title="<?php echo esc_attr( (string) $isurev_source['last_error'] ); ?>"><?php esc_html_e( 'Error', 'isudev-reviews' ); ?></span>
-							<br><small><?php echo esc_html( (string) $isurev_source['last_error'] ); ?></small>
-						<?php elseif ( $isurev_source['last_synced_at'] ) : ?>
-							<?php
-							/* translators: %s: human time difference. */
-							echo esc_html( sprintf( __( '%s ago', 'isudev-reviews' ), human_time_diff( (int) strtotime( $isurev_source['last_synced_at'] . ' UTC' ) ) ) );
-							?>
-						<?php else : ?>
-							<?php esc_html_e( 'Never', 'isudev-reviews' ); ?>
-						<?php endif; ?>
-					</td>
-					<td class="isurev-sources__actions">
-						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-							<?php wp_nonce_field( 'isurev_sync_source' ); ?>
-							<input type="hidden" name="action" value="isurev_sync_source">
-							<input type="hidden" name="source_id" value="<?php echo esc_attr( (string) $isurev_source['id'] ); ?>">
-							<button class="button button-primary"><?php esc_html_e( 'Sync now', 'isudev-reviews' ); ?></button>
-						</form>
-						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" onsubmit="return confirm('<?php echo esc_js( __( 'Delete this source and all its reviews?', 'isudev-reviews' ) ); ?>');">
-							<?php wp_nonce_field( 'isurev_delete_source' ); ?>
-							<input type="hidden" name="action" value="isurev_delete_source">
-							<input type="hidden" name="source_id" value="<?php echo esc_attr( (string) $isurev_source['id'] ); ?>">
-							<button class="button-link button-link-delete"><?php esc_html_e( 'Delete', 'isudev-reviews' ); ?></button>
-						</form>
-					</td>
-				</tr>
-			<?php endforeach; ?>
-			</tbody>
-		</table>
+						<p><button class="button"><?php esc_html_e( 'Save', 'isudev-reviews' ); ?></button></p>
+					</form>
+				</details>
+			<?php endif; ?>
+		</div>
+	<?php endforeach; ?>
+
+	<?php if ( $can_add ) : ?>
+		<div class="isurev-panel">
+			<h2><?php count( $sources ) > (int) $isurev_has_demo ? esc_html_e( 'Connect another business', 'isudev-reviews' ) : esc_html_e( 'Connect your business', 'isudev-reviews' ); ?></h2>
+			<form method="post" action="<?php echo esc_url( $isurev_post_url ); ?>">
+				<?php wp_nonce_field( 'isurev_add_source' ); ?>
+				<input type="hidden" name="action" value="isurev_add_source">
+				<p>
+					<label for="isurev-link"><strong><?php esc_html_e( 'Google Maps link to your business', 'isudev-reviews' ); ?></strong></label><br>
+					<input type="text" class="large-text" id="isurev-link" name="link" required placeholder="https://maps.app.goo.gl/…" value="<?php echo esc_attr( $form['link'] ?? '' ); ?>" aria-describedby="isurev-link-help" autocomplete="off" spellcheck="false">
+				</p>
+				<p class="description" id="isurev-link-help">
+					<?php esc_html_e( 'Find your business in Google Maps, click Share, then Copy link, and paste it here.', 'isudev-reviews' ); ?>
+					<a href="https://www.google.com/maps" target="_blank" rel="noopener"><?php esc_html_e( 'Open Google Maps', 'isudev-reviews' ); ?></a>
+				</p>
+				<details class="isurev-more-options" <?php echo 'cloud' !== ( $form['provider'] ?? 'cloud' ) ? 'open' : ''; ?>>
+					<summary><?php esc_html_e( 'More options', 'isudev-reviews' ); ?></summary>
+					<fieldset class="isurev-choices">
+						<legend><?php esc_html_e( 'How to fetch', 'isudev-reviews' ); ?></legend>
+						<?php foreach ( $providers as $isurev_provider ) : ?>
+							<label>
+								<input type="radio" name="provider" value="<?php echo esc_attr( $isurev_provider->id() ); ?>" <?php checked( $form['provider'] ?? 'cloud', $isurev_provider->id() ); ?>>
+								<?php echo esc_html( $isurev_provider->label() ); ?>
+							</label>
+						<?php endforeach; ?>
+					</fieldset>
+				</details>
+				<p><button class="button button-primary" data-isurev-busy="<?php esc_attr_e( 'Fetching reviews…', 'isudev-reviews' ); ?>"><?php esc_html_e( 'Fetch reviews', 'isudev-reviews' ); ?></button></p>
+			</form>
+		</div>
 	<?php endif; ?>
 
-	<?php if ( ! $is_pro && Plugin::link( 'pricing' ) ) : ?>
+	<?php if ( ! $isurev_auto && Plugin::link( 'pricing' ) ) : ?>
 		<p class="isurev-upsell">
-			<?php esc_html_e( 'The free version imports the 8 newest reviews on demand. Pro keeps them in sync automatically, with full history, Facebook and more sources.', 'isudev-reviews' ); ?>
+			<?php esc_html_e( 'The free version fetches the 8 newest reviews when you click. Pro updates them every day by itself, with the full history and more businesses.', 'isudev-reviews' ); ?>
 			<a href="<?php echo esc_url( Plugin::link( 'pricing' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Get Pro', 'isudev-reviews' ); ?></a>
 		</p>
 	<?php endif; ?>
 
-	<div class="isurev-panel">
-		<h2><?php esc_html_e( 'Try it with demo data', 'isudev-reviews' ); ?></h2>
-		<p><?php esc_html_e( 'Imports 30 sample reviews of a fictional coffee roaster. No API or license needed, so it also works on local sites. Delete the demo source when you are done.', 'isudev-reviews' ); ?></p>
-		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+	<?php if ( ! $sources ) : ?>
+		<form method="post" action="<?php echo esc_url( $isurev_post_url ); ?>">
 			<?php wp_nonce_field( 'isurev_add_demo' ); ?>
 			<input type="hidden" name="action" value="isurev_add_demo">
-			<button class="button"><?php esc_html_e( 'Import demo reviews', 'isudev-reviews' ); ?></button>
+			<p>
+				<?php esc_html_e( 'Just looking, or working on a local site?', 'isudev-reviews' ); ?>
+				<button class="button-link"><?php esc_html_e( 'Try it with 30 sample reviews', 'isudev-reviews' ); ?></button>
+			</p>
 		</form>
-	</div>
-
-	<div class="isurev-panel">
-		<h2><?php esc_html_e( 'Add a source', 'isudev-reviews' ); ?></h2>
-		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-			<?php wp_nonce_field( 'isurev_add_source' ); ?>
-			<input type="hidden" name="action" value="isurev_add_source">
-			<table class="form-table" role="presentation">
-				<tr>
-					<th scope="row"><?php esc_html_e( 'Platform', 'isudev-reviews' ); ?></th>
-					<td>
-						<fieldset class="isurev-choices">
-							<label><input type="radio" name="platform" value="google" checked> <?php echo Renderer::platform_icon( 'google' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in Renderer. ?> Google</label>
-							<label>
-								<input type="radio" name="platform" value="facebook" <?php disabled( ! Plugin::license()->has( 'facebook' ) ); ?>>
-								<?php echo Renderer::platform_icon( 'facebook' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in Renderer. ?> Facebook
-								<?php if ( ! Plugin::license()->has( 'facebook' ) ) : ?>
-									<span class="isurev-badge isurev-badge--pro">Pro</span>
-								<?php endif; ?>
-							</label>
-						</fieldset>
-					</td>
-				</tr>
-				<tr>
-					<th scope="row"><label for="isurev-external-id"><?php esc_html_e( 'Place ID / Page ID', 'isudev-reviews' ); ?></label></th>
-					<td>
-						<input type="text" class="regular-text" id="isurev-external-id" name="external_id" required placeholder="ChIJN1t_tDeuEmsRUsoyG83frY4">
-						<p class="description">
-							<?php
-							printf(
-								/* translators: %s: link to Google's Place ID finder. */
-								esc_html__( 'Google: find the Place ID with the %s. Facebook: the numeric page ID.', 'isudev-reviews' ),
-								'<a href="https://developers.google.com/maps/documentation/places/web-service/place-id#find-id" target="_blank" rel="noopener">' . esc_html__( 'Place ID Finder', 'isudev-reviews' ) . '</a>'
-							);
-							?>
-						</p>
-					</td>
-				</tr>
-				<tr>
-					<th scope="row"><label for="isurev-name"><?php esc_html_e( 'Name (optional)', 'isudev-reviews' ); ?></label></th>
-					<td><input type="text" class="regular-text" id="isurev-name" name="name"></td>
-				</tr>
-				<tr>
-					<th scope="row"><?php esc_html_e( 'How to fetch', 'isudev-reviews' ); ?></th>
-					<td>
-						<fieldset class="isurev-choices isurev-choices--stacked">
-							<?php foreach ( $providers as $isurev_provider ) : ?>
-								<label>
-									<input type="radio" name="provider" value="<?php echo esc_attr( $isurev_provider->id() ); ?>" <?php checked( 'cloud', $isurev_provider->id() ); ?>>
-									<?php echo esc_html( $isurev_provider->label() ); ?>
-								</label>
-							<?php endforeach; ?>
-						</fieldset>
-					</td>
-				</tr>
-				<tr>
-					<th scope="row"><label for="isurev-interval"><?php esc_html_e( 'Auto-sync', 'isudev-reviews' ); ?></label></th>
-					<td>
-						<select id="isurev-interval" name="sync_interval" <?php disabled( ! Plugin::license()->has( 'auto_sync' ) ); ?>>
-							<?php foreach ( $isurev_intervals as $isurev_value => $isurev_label ) : ?>
-								<option value="<?php echo esc_attr( $isurev_value ); ?>"><?php echo esc_html( $isurev_label ); ?></option>
-							<?php endforeach; ?>
-						</select>
-						<?php if ( ! Plugin::license()->has( 'auto_sync' ) ) : ?>
-							<span class="isurev-badge isurev-badge--pro">Pro</span>
-							<p class="description"><?php esc_html_e( 'Automatic syncing of new reviews is part of Pro.', 'isudev-reviews' ); ?></p>
-						<?php endif; ?>
-					</td>
-				</tr>
-			</table>
-			<?php submit_button( __( 'Add and fetch reviews', 'isudev-reviews' ) ); ?>
-		</form>
-	</div>
+	<?php endif; ?>
 </div>

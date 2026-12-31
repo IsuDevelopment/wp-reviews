@@ -8,40 +8,88 @@
 	background: #fff;
 }
 
-.isurev-admin .isurev-sources {
-	margin-top: 16px;
+.isurev-panel h2 {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 1em 0 0.5em;
+	overflow-wrap: anywhere;
 }
 
-.isurev-admin .isurev-sources td {
-	vertical-align: middle;
+.isurev-admin .isurev-source {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 0 24px;
 }
 
-.isurev-admin .isurev-sources .isurev-platform {
-	vertical-align: middle;
-	margin-right: 4px;
+.isurev-source p {
+	margin: 6px 0;
 }
 
-.isurev-admin .isurev-sources__actions {
+.isurev-admin .isurev-source__rating,
+.isurev-admin .isurev-source__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 8px;
+}
+
+.isurev-admin .isurev-source__meta {
+	gap: 4px 20px;
+	color: #50575e;
+}
+
+.isurev-admin .isurev-source__error {
+	color: #8a1f21;
+}
+
+.isurev-admin .isurev-source__actions {
 	display: flex;
 	align-items: center;
-	gap: 12px;
-	justify-content: flex-end;
+	gap: 16px;
+	align-self: start;
+	margin-top: 12px;
+}
+
+.isurev-admin .isurev-more-options {
+	grid-column: 1 / -1;
+	margin-top: 8px;
+}
+
+.isurev-admin .isurev-more-options summary,
+.isurev-admin .isurev-advanced summary {
+	width: max-content;
+	color: var(--wp-admin-theme-color, #2271b1);
+	cursor: pointer;
+}
+
+.isurev-admin .isurev-more-options label[for] {
+	display: block;
+	margin-bottom: 4px;
+}
+
+.isurev-admin .isurev-advanced {
+	padding: 16px 24px;
+}
+
+.isurev-admin .isurev-next {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0 24px;
+	max-width: none;
 }
 
 .isurev-admin .isurev-choices {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 8px 24px;
+	display: grid;
+	gap: 8px;
+	margin-top: 8px;
 }
 
-.isurev-admin .isurev-choices label {
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-}
-
-.isurev-admin .isurev-choices--stacked {
-	flex-direction: column;
+.isurev-admin .isurev-choices legend {
+	margin-bottom: 8px;
 }
 
 .isurev-badge {
@@ -54,6 +102,10 @@
 	font-weight: 600;
 	line-height: 18px;
 	vertical-align: middle;
+}
+
+.isurev-badge--pinned {
+	background: #d5e5fa;
 }
 
 .isurev-badge--pro {
@@ -170,4 +222,17 @@
 	padding: 12px 16px;
 	background: #f6f7f7;
 	border-left: 4px solid #2271b1;
+}
+
+@media (max-width: 782px) {
+
+	.isurev-admin .isurev-source {
+		display: block;
+	}
+
+	.isurev-admin .column-rating,
+	.isurev-admin .column-source_id,
+	.isurev-admin .column-published_at {
+		width: auto;
+	}
 }
